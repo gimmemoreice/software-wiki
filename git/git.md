@@ -1,184 +1,191 @@
 # Git cheat sheet
 
-Notes from setting up `rhythm-to-mp3`. Commands are for PowerShell, but they are the same everywhere.
+Git records versions of files in a repository. You can review changes, undo mistakes and share work through a remote host such as GitHub.
 
-## 1. The mental model
+[Setup](#setup) · [Daily workflow](#daily-workflow) · [Branches](#branches) · [Undo changes](#undo-changes) · [Resync after a history rewrite](#resync-after-a-history-rewrite)
 
-Git saves snapshots of your project. There are four places things live:
+## How Git works
 
-| Place | What it is | Moves with |
-|---|---|---|
-| Working folder | the files you edit | your editor |
-| Staging area | changes picked for the next snapshot | `git add` |
-| Repository | saved history of snapshots (commits) | `git commit` |
-| Remote | the copy on GitHub | `git push` / `git pull` |
+| Place | What happens there | Useful commands |
+| --- | --- | --- |
+| Working folder | You edit files on disk. | `git status`, `git diff` |
+| Staging area | You choose exactly what goes into the next commit. | `git add`, `git diff --staged` |
+| Local repository | Git saves the staged snapshot as a commit on your current branch. | `git commit`, `git log` |
+| Remote repository | You share commits and retrieve changes from others. | `git push`, `git fetch`, `git pull` |
 
-Everything is local until you push.
+A **branch** points to a commit. **HEAD** usually points to your current branch. These examples use `main` for the local branch and `origin` for the remote. After a fetch, `origin/main` shows where the remote branch was when you fetched it.
 
-## 2. The daily loop
+## Setup
 
+Set the name and email recorded in future commits on this computer. For GitHub privacy, replace the example email with the exact noreply address from [GitHub email settings](https://github.com/settings/emails). Omit `--global` inside a repository to set an override for just that project.
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --show-origin --get user.email
 ```
-git status                    # what changed?
-git diff                      # see the exact edits
-git add file.py               # stage one file (git add . = everything)
-git commit -m "Say what changed"
+
+### Clone an existing repository
+
+Replace `OWNER` and `REPO` with the actual names. Cloning downloads the history and sets up `origin` automatically.
+
+```bash
+git clone https://github.com/OWNER/REPO.git
+cd REPO
+```
+
+### Start a new repository
+
+Run these commands in your project folder with an existing README and an empty remote repository. The first push sets the upstream branch for future pulls and pushes.
+
+```bash
+git init -b main
+git add README.md
+git commit -m "Initial commit"
+git remote add origin https://github.com/OWNER/REPO.git
+git push -u origin main
+```
+
+If the remote moves, update its address with `git remote set-url origin https://github.com/OWNER/NEW-NAME.git`.
+
+## Daily workflow
+
+Start with a clean working folder. A fast-forward pull brings in new commits and stops if the two histories diverge.
+
+```bash
+git status
+git pull --ff-only
+```
+
+After editing, review the changes, stage the files you want and check the staged snapshot before publishing.
+
+```bash
+git diff
+git add README.md
+git diff --staged
+git commit -m "Add installation instructions"
 git push
 ```
 
-Write commit messages that describe the change ("Add usage examples to README"), not "update".
+Use `git add -p` to stage selected edits. If you edit a file again after staging, run `git add` again to include those edits.
 
-## 3. Looking back
+### Inspect history
 
-```
-git log --oneline             # list of commits
-git show <id>                 # what one commit changed
-git remote -v                 # where "origin" points
-```
-
-## 4. Undoing things
-
-```
-git restore file.py            # throw away uncommitted edits to a file
-git restore --staged file.py   # unstage, keep the edits
-git revert <id>                # new commit that undoes an old one (safe after pushing)
-git commit --amend -m "msg"    # fix the LAST commit (only before pushing)
-git stash                      # set uncommitted work aside; git stash pop brings it back
+```bash
+git log --oneline --graph --decorate -15
+git show HEAD
+git log --oneline -- README.md
+git remote -v
 ```
 
-Remove a file from Git but keep it on disk: `git rm --cached file.png`
+Git stores file contents as blobs and directory listings as trees. A commit references a tree, its parent commits and metadata. Inspect the latest commit with `git cat-file -p HEAD`.
 
-## 5. Branches
+## Branches
 
-A branch lets you try something without touching `main`.
+Create a branch for a change you want to review separately. Switching branches updates files in the same folder. Commit or stash edits first so they don’t carry over unexpectedly.
 
+```bash
+git switch -c update-docs
+# Edit README.md and review your changes
+git add README.md
+git commit -m "Document configuration options"
+git push -u origin update-docs
 ```
-git switch -c new-idea         # create a branch and move to it
-git switch main                # go back
-git merge new-idea             # bring the branch into main
-git branch -d new-idea         # delete a merged branch
-```
 
-### Does a branch make another folder? No.
+To work on another existing branch in a separate folder, use `git worktree add ../other-folder branch-name`.
 
-You always work in the **same folder**. `git switch` rewrites the files in it to match the branch.
+### Merge locally or open a pull request
 
-- **Commit first.** If you committed your edits on the branch, switching to `main` reverts the files and switching back restores them.
-- **Uncommitted edits belong to no branch.** Git either carries them along to the other branch or refuses to switch. So commit (or `git stash`) before switching, and run `git status` to check where you are.
-- **Different files per branch:** files and folders that exist only on one branch appear and disappear as you switch. Git removes folders that become empty.
-- **Untracked/ignored files** (your PNGs, MP3s) are never touched by switching.
-- **Name clash:** an untracked file with the same name as a tracked one on the target branch makes Git refuse to switch. Move or commit your file first.
-- Editors with an open file that vanishes on switch will complain. Close or reload it.
+For a local merge, switch to the destination branch first.
 
-Want two branches checked out at once? `git worktree add ../other-folder branch-name`
-
-## 6. How Git stores things
-
-Everything lives in the hidden `.git` folder.
-
-- **Blobs:** file contents, compressed, named by a hash of the content.
-- **Trees:** folder listings (filename → blob).
-- **Commits:** a snapshot (one top-level tree) + author, message, pointer to the parent commit.
-
-A commit is a full snapshot, but unchanged files are stored once and just referenced again. Git also packs similar versions as deltas, so history stays small.
-
-A **branch** is a tiny file holding one commit hash. Creating one costs almost nothing. `git switch` reads that commit and rewrites only the files that differ, which is why it is instant.
-
-Peek: `git cat-file -p HEAD` (don't edit anything inside `.git`).
-
-## 7. Pull requests (PRs)
-
-A PR is a proposal to merge one branch into another, with a review page.
-
-```
+```bash
 git switch main
-git pull
-git switch -c fix-rest-detection
-# edit, test
-git add .
-git commit -m "Improve sixteenth rest detection"
-git push -u origin fix-rest-detection
+git pull --ff-only
+git merge update-docs
+git push
+git branch -d update-docs
 ```
 
-1. On GitHub, click **Compare & pull request**, add a title and description, **Create pull request**.
-2. Check **Files changed**. Comment on lines if you want.
-3. **Merge pull request** (Squash and merge keeps history tidy).
-4. Clean up locally:
-   ```
-   git switch main
-   git pull
-   git branch -d fix-rest-detection
-   ```
+For a review on GitHub, open a pull request from `update-docs` into `main`. Review **Files changed**, then merge when ready. Switch back to `main` locally and run `git pull --ff-only`. If you lack write access, push to your fork and open the pull request from there.
 
-Contributions from others: they **fork** your repo, push a branch to their copy, and open a PR back to yours.
+### Resolve conflicts
 
-### Merge conflicts
+If Git cannot combine edits automatically, run `git status` to find the affected files. For a text conflict, edit the marked section into the final version and remove the markers.
 
-"This branch has conflicts" means the same lines changed on `main`.
-
-```
-git switch main && git pull
-git switch fix-rest-detection
-git merge main
+```text
+    <<<<<<< HEAD
+    Current version
+    =======
+    Incoming version
+    >>>>>>> update-docs
 ```
 
-Git marks the clash in the file:
+Stage each resolved file with `git add`. Finish a merge with `git merge --continue` or a rebase with `git rebase --continue`. To cancel, use `git merge --abort` or `git rebase --abort` as appropriate.
 
+## Undo changes
+
+Choose the command that matches what you want to keep. Replace `COMMIT_ID` with an ID from `git log --oneline`.
+
+| Goal | Command |
+| --- | --- |
+| Unstage a file and keep the edits | `git restore --staged README.md` |
+| Discard unstaged edits to one file | `git restore README.md` |
+| Correct the last unpublished commit message | `git commit --amend -m "New message"` |
+| Undo a published commit with a new commit | `git revert COMMIT_ID` |
+| Set aside tracked and untracked edits | `git stash push -u -m "Work in progress"` |
+| Reapply the latest stash and keep the saved copy | `git stash apply` |
+
+### Keep a file local
+
+Add `/TODO.md` to the root `.gitignore` to ignore a local checklist at the repository root. If Git already tracks it, stop tracking it while keeping the file on disk.
+
+```bash
+git rm --cached TODO.md
+git add .gitignore
+git commit -m "Keep local checklist out of version control"
 ```
-<<<<<<< HEAD
-your version
-=======
-their version
->>>>>>> main
+
+Earlier commits still contain the file. Check tracked paths with `git ls-files`.
+
+## Troubleshooting a rejected push
+
+Fetch first and inspect which commits are unique to each side. A `<` marks local commits and a `>` marks remote commits.
+
+```bash
+git fetch origin
+git log --left-right --oneline HEAD...origin/main
 ```
 
-Edit it into the version you want (delete the marker lines), then `git add .`, `git commit`, `git push`.
+If you are only behind, use `git pull --ff-only`. If both sides have new work with a shared history, you can replay your unpublished local commits with `git rebase origin/main`, then push. Confirm any unexpected history rewrite with the maintainer before proceeding.
 
-## 8. Setting up a repo (one time)
+## Resync after a history rewrite
 
+Use this when someone deliberately replaced the history of `main`, for example by consolidating the whole repository into a new initial commit. Even if the files are identical, the old commits have different IDs. A normal pull may fail or bring the old history back through a merge.
+
+**First, check that you’re on `main` in the right repository.** Fetching updates your view of the remote without changing your working files.
+
+```bash
+git status
+git remote -v
+git fetch origin
+git log --oneline origin/main..HEAD
+git diff --stat HEAD origin/main
 ```
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
 
-git init -b main
-git add .
-git commit -m "Initial commit"
-git remote add origin https://github.com/USERNAME/REPO.git
-git push -u origin main
+The log may list the entire old history. Look for work you still need. The diff compares the two committed snapshots. An empty diff means their files match.
+
+**Stop if you have work to save.** Commit or stash edits first. Copy important ignored files elsewhere because `git stash -u` excludes them. A local backup branch keeps the old commits available for recovery. Keep it local, especially after a privacy rewrite.
+
+```bash
+git branch backup-before-resync
 ```
 
-Renamed the repo on GitHub? `git remote set-url origin https://github.com/USERNAME/NEW-NAME.git`
+**Only run the reset when you want local `main` to match `origin/main` exactly.** It moves the current branch, discards staged and unstaged changes to tracked files, and can overwrite untracked or ignored files that block incoming paths.
 
-## 9. Problems we hit
+```bash
+git reset --hard origin/main
+git status
+git log -1 --oneline
+```
 
-**Push rejected ("fetch first")**
-The GitHub repo already had a commit (README/licence created on the website). Pull it in first:
-```
-git pull --rebase origin main
-git push -u origin main
-```
-Rebase conflict you want to resolve in favour of your own files:
-```
-git checkout --theirs README.md .gitignore
-git add README.md .gitignore
-git rebase --continue
-```
-Avoid `git push --force` unless you are sure the remote has nothing you want.
-
-**Unwanted file got committed (not yet pushed)**
-```
-git rm --cached the-file.png
-git commit --amend -m "Initial commit"
-git ls-files            # check what is tracked
-```
-A file in `.gitignore` is only ignored if it was never committed. Also make sure the file is named exactly `.gitignore` (a download may arrive as `_.gitignore`).
-
-**Edited on GitHub's website?** Run `git pull` before your next local edit, or your next push is rejected.
-
-## 10. Rules of thumb
-
-- Pull before you start working.
-- Commit small and often, with clear messages.
-- Commit or stash before switching branches.
-- Don't rewrite history (`--amend`, `--force`) once it is pushed.
-- Use `.gitignore` for generated or copyrighted files (MP3s, WAVs, book scans).
-- Run `git status` whenever you are unsure.
+Check that the latest commit is the expected one. You can now pull and push normally. If you need a specific saved change, review it on the backup branch and use `git cherry-pick COMMIT_ID` to copy it without merging the old history.

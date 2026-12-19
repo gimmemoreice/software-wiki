@@ -13,7 +13,7 @@ A personal collection of expressions, scripts and workflow notes for DESIGN and 
 | [Cinema 4D](c4d/c4d_index.md) | Numeric fields, MoGraph formulas, generative splines and Python tags |
 | [DaVinci Resolve](davinci_resolve/davinci_resolve.md) | Cinema 4D motion vectors and posterized time |
 | [FFmpeg](ffmpeg/ffmpeg.md) | Image sequences, video conversion and resizing |
-| [Git](git/git.md) | Command-line cheat sheet and repository setup |
+| [Git](git/git.md) | Setup, daily workflow, branches, undoing changes and resyncing after a history rewrite |
 | [Houdini](houdini/houdini_index.md) | Parameter expressions, VEX wrangles, Python, rendering and TOPs |
 | [Nuke](nuke/nuke.md) | Frame loops and Python for selected nodes |
 
