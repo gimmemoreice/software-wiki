@@ -1,6 +1,10 @@
 # FFmpeg
 
-## Image sequence to video
+[Command-line snippets](#command-line-snippets) · [Windows batch files](#windows-batch-files)
+
+## Command-line snippets
+
+### Image sequence to video
 
 Run in a terminal to encode numbered JPEGs starting at frame 1001 as a silent 24 fps H.264 video. Use even image dimensions for 4:2:0 output. Inside a Windows batch file, write `%%04d` instead of `%04d`.
 
@@ -8,7 +12,7 @@ Run in a terminal to encode numbered JPEGs starting at frame 1001 as a silent 24
 ffmpeg -framerate 24 -start_number 1001 -i "myImageSeq_v000.%04d.jpg" -c:v libx264 -pix_fmt yuv420p "myImageSeq-v000.mp4"
 ```
 
-## Resize to 1920 × 1080
+### Resize to 1920 × 1080
 
 Scale to fit and pad with black bars when the source has a different aspect ratio. Both resize examples assume square pixels.
 
@@ -16,7 +20,7 @@ Scale to fit and pad with black bars when the source has a different aspect rati
 ffmpeg -i "original.mp4" -vf "scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:(oh-ih)/2" "converted1080p.mp4"
 ```
 
-## Resize to 1280 × 720
+### Resize to 1280 × 720
 
 Use the same fit and padding at 720p.
 
@@ -24,7 +28,7 @@ Use the same fit and padding at 720p.
 ffmpeg -i "original.mp4" -vf "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2" "converted720p.mp4"
 ```
 
-## Transcode MOV to MP4
+### Transcode MOV to MP4
 
 Encode H.264 video at a target of 20 Mb/s and any audio as 128 kb/s AAC.
 
@@ -32,7 +36,7 @@ Encode H.264 video at a target of 20 Mb/s and any audio as 128 kb/s AAC.
 ffmpeg -i "original.mov" -c:v libx264 -b:v 20000k -c:a aac -b:a 128k "converted.mp4"
 ```
 
-## Video to GIF
+### Video to GIF
 
 Resample to 12 fps at the original playback speed, then resize to 720 pixels high. GIF timing rounds to hundredths of a second.
 
@@ -40,7 +44,7 @@ Resample to 12 fps at the original playback speed, then resize to 720 pixels hig
 ffmpeg -i "original.mp4" -vf "fps=12,scale=-1:720" "720p12fps.gif"
 ```
 
-## Center a square crop
+### Center a square crop
 
 Use the shorter side, rounded down to an even number of pixels.
 
@@ -48,7 +52,7 @@ Use the shorter side, rounded down to an even number of pixels.
 ffmpeg -i "original.mp4" -vf "crop='trunc(min(iw,ih)/2)*2':ow" "square.mp4"
 ```
 
-## Center a 4:3 crop
+### Center a 4:3 crop
 
 Fit the largest centered 4:3 rectangle with even dimensions inside a square-pixel source. Each unit is 8 pixels wide and 6 high. A 1920 × 1080 frame yields 1440 × 1080.
 
@@ -56,7 +60,7 @@ Fit the largest centered 4:3 rectangle with even dimensions inside a square-pixe
 ffmpeg -i "original.mp4" -vf "crop='8*floor(min(iw/8,ih/6))':ow*3/4" "four-three.mp4"
 ```
 
-## Convert MOV files recursively on Windows
+### Convert MOV files recursively on Windows
 
 Run as a batch file from the parent folder. Each MP4 goes beside its source. The `-n` flag prevents overwriting an existing output.
 
