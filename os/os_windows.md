@@ -1,12 +1,21 @@
 
-**CMD shutdown**
+**Schedule a shutdown in Command Prompt**
+
+Save your work first. A nonzero timeout can force applications to close. Cancel a pending shutdown with `shutdown /a`.
+
 shutdown -s -t 3600
 (3600 seconds == 1 hour)
 
-**CMD Kill Task**
+**End a process by ID**
+
+Replace `pid_number` with the target process ID.
+
 taskkill /PID pid_number
 
-**Win + R**
+**Open the current user’s Startup folder**
+
+Press Win + R and enter the following command.
+
 shell:startup
 
 ***POWERSHELL change date and time of file***

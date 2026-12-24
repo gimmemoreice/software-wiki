@@ -1,6 +1,6 @@
 # Shader Effector
 
-Samples `matte-scale` at the layer’s anchor point and converts the sampled lightness to 2D Scale. Black gives 0%, white gives 100%.
+Apply to 2D Scale. The expression passes the anchor point’s comp coordinates directly to `sampleImage`, which expects layer coordinates. Use a comp-sized `matte-scale` layer aligned with the comp. Its sampled lightness sets both scale axes. Black gives 0%, white gives 100%.
 
 ```js
 sampleSize = [1,1];

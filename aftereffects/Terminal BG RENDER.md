@@ -1,7 +1,7 @@
-In Windows run this in the CMD:
+On Windows, append the quoted path to your project after `-project` before running the command in Command Prompt. Adjust the installation path for your After Effects version.
 `"C:/Program Files/Adobe/Adobe After Effects 2025/Support Files/aerender.exe" -project`
 
-In macOS
+On macOS, adjust the application path for your installed version.
 Save the following code into the user directory and name it “aerender"
     #! /bin/bash
     /Applications/Adobe\ After\ Effects\ CC\ 2019/aerender -project "$1"

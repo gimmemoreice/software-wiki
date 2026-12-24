@@ -15,7 +15,7 @@ A personal collection of expressions, scripts and workflow notes for DESIGN and 
 | [FFmpeg](ffmpeg/ffmpeg.md) | Image sequences, video conversion and resizing |
 | [Git](git/git.md) | Setup, daily workflow, branches, undoing changes and resyncing after a history rewrite |
 | [Houdini](houdini/houdini_index.md) | Parameter expressions, VEX wrangles, Python, rendering and TOPs |
-| [Nuke](nuke/nuke.md) | Frame loops and Python for selected nodes |
+| [Nuke](nuke/nuke.md) | Frame loops, Read node reloads and batch edits to Blur and Crop nodes |
 
 ## System tools
 

@@ -2,7 +2,7 @@
 
 ## Skip every nth frame
 
-Apply to Time Remap. Set `n` to an integer above 1 and `frameToSkip` from 0 to n − 1. Skipping frames advances through the source faster.
+Apply to Time Remap. Set `n` to an integer above 1 and `frameToSkip` from 0 to n − 1. The defaults play source frames 1, 3, 5 and so on. The calculation uses comp time and frame rate, so it assumes a layer starting at time zero and matching source and comp frame rates.
 
 ```js
 n = 2; // skip every nth frame

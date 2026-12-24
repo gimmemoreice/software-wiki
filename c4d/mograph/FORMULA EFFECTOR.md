@@ -10,7 +10,7 @@ mod(id;2)
 
 ## Every nth clone
 
-Set `f` to a positive interval or substitute a number. With 4, IDs 0, 4, 8 and so on receive full strength.
+Use a positive integer interval. For a fixed interval of four clones, replace every occurrence of `f` in the formula with 4. With 4, IDs 0, 4, 8 and so on receive full strength.
 
 ```text
 if( mod(id;f) == 0; 1; 0)

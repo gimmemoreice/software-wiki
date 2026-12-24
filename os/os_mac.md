@@ -1,27 +1,33 @@
-GET OWN IP ADDRESS:
+Show the IPv4 address of interface `en0`. Your active interface may have another name.
 `ipconfig getifaddr en0`
 
-FIND IP ADRESSES IN NETWORK:
+List cached IPv4 address mappings from the ARP table. Devices outside the cache will be missing.
 `arp -a`
 
-APP CAN’T BE OPENED:
+Add execute permission to files in a trusted app’s MacOS folder if the executable bit is missing.
 `chmod +x App_name.app/Contents/MacOS/*`
+
+Unmount the named volume. Replace the example mount path first.
 
 diskutil unmount /Volumes/insertname
 
+**Legacy free-space overwrite.** Verify the disk identifier first. This can write across all free space on the selected volume. It is unreliable for SSDs and may be unsupported on APFS.
+
 diskutil secureErase freespace 1 /dev/disk3s4
+
+Show hidden files in Finder, then restart Finder to apply the preference.
 
 defaults write com.apple.finder AppleShowAllFiles YES
 
 killall Finder
 
-WINDOW RESIZE ANIMATION SPEED
+The first command sets a global window resize preference. The second removes the override. Run them separately.
 ```
 defaults write -g NSWindowResizeTime -float 0.003
 defaults delete -g NSWindowResizeTime
 ```
 
-DISK USAGE
+Show disk usage for each non-hidden item in the current directory.
 `du -sh *`
 
 COPY FILES:
@@ -42,5 +48,5 @@ Speak the title and display an alert with the supplied message.
 Set the file’s access and modification times using a four-digit year, month, day, hour and minute. The command creates an empty file if the path does not exist.
 `touch -t YYYYMMDDhhmm /Path/file.ext`
 
-REFRESH SLOW FINDER
+**CloudKit cache cleanup.** This deletes matching local metadata cache files and stops `cloudd`. It can interrupt iCloud syncing. It does not restart Finder.
 `rm ~/Library/Caches/CloudKit/CloudKitMetadata*;killall cloudd`

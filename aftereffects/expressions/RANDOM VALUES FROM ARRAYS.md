@@ -2,7 +2,7 @@
 
 ## Rotation
 
-Chooses a quarter turn. Uncomment `seedRandom` for a fixed choice per layer and adjust the random bound if the list changes.
+Picks one of four rotations in 90° increments. Uncomment `seedRandom` for a fixed choice per layer and adjust the random bound if the list changes.
 
 ```js
 options = [0, 90, 180, 270];

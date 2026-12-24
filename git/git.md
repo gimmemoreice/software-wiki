@@ -173,7 +173,7 @@ To work on another existing branch in a separate folder, use `git worktree add .
 
 ### Merge locally or open a pull request
 
-For a local merge, switch to the destination branch first.
+Switch to the destination branch first. The merge updates local `main`. The push publishes it, and the last command deletes the local feature branch. The remote feature branch remains on the server.
 
 ```bash
 git switch main

@@ -1,6 +1,6 @@
 # Rotate Position
 
-Distributes layers around a circle by index and rotates them over time. On `Controller`, set `Radius`, `Speed` in degrees per second, and `Angle Control` for the starting angle.
+Offsets layers around the origin in the XY plane with Z fixed at zero. The expression divides the circle into one fewer slot than the total layer count. Put the controller last and use one animated layer per slot. On `Controller`, set `Radius`, `Speed` in degrees per second, and `Angle Control` for the starting angle.
 
 ```js
 Radius = thisComp.layer("Controller").effect("Radius")("Slider");
