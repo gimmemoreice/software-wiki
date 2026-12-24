@@ -46,7 +46,13 @@ git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
 
-If the remote moves, update its address with `git remote set-url origin https://github.com/OWNER/NEW-NAME.git`.
+### Change the remote URL
+
+If the repository moves, point `origin` at its new address.
+
+```bash
+git remote set-url origin https://github.com/OWNER/NEW-NAME.git
+```
 
 ## Choose files with sparse checkout
 
@@ -64,9 +70,22 @@ git sparse-checkout set --no-cone '/*' '!/projects/'
 
 - `/*` includes everything under the repository root.
 - `!/projects/` excludes the top-level `projects` folder. A nested folder such as `docs/projects` stays visible.
-- To exclude a single file instead, use `git sparse-checkout set --no-cone '/*' '!/notes.txt'`.
 
-Each `set` replaces the previous selection. Run `git sparse-checkout list` to inspect it. Future pulls respect the selection automatically.
+### Exclude a single file
+
+Keep everything except the root-level `notes.txt` file.
+
+```powershell
+git sparse-checkout set --no-cone '/*' '!/notes.txt'
+```
+
+### Check the active selection
+
+List the current rules. Each `set` replaces the previous selection, and future pulls respect the new rules.
+
+```powershell
+git sparse-checkout list
+```
 
 ### Exclude folders at any depth
 
@@ -75,6 +94,8 @@ Use `**/` to match zero or more parent folders. This excludes `projects/`, `afte
 ```powershell
 git sparse-checkout set --no-cone '/*' '!**/projects/'
 ```
+
+### Exclude several folder names
 
 To exclude multiple folder names at any depth, add one quoted pattern per name. Include all the exclusions you want in the same command because `set` replaces the previous rules.
 
@@ -134,6 +155,8 @@ git status
 git pull --ff-only
 ```
 
+### Review and publish changes
+
 After editing, review the changes, stage the files you want and check the staged snapshot before publishing.
 
 ```bash
@@ -144,9 +167,17 @@ git commit -m "Add installation instructions"
 git push
 ```
 
-Use `git add -p` to stage selected edits. If you edit a file again after staging, run `git add` again to include those edits.
+### Stage selected edits
+
+Choose individual changes for the next commit. If you edit a file again, stage any additional changes you want to include.
+
+```bash
+git add -p
+```
 
 ### Inspect history
+
+List recent commits, inspect the latest change, trace edits to the README and check the remote URLs.
 
 ```bash
 git log --oneline --graph --decorate -15
@@ -155,7 +186,13 @@ git log --oneline -- README.md
 git remote -v
 ```
 
-Git stores file contents as blobs and directory listings as trees. A commit references a tree, its parent commits and metadata. Inspect the latest commit with `git cat-file -p HEAD`.
+### Inspect a commit object
+
+Git stores file contents as blobs and directory listings as trees. View the latest commit’s tree reference, parents, author and message.
+
+```bash
+git cat-file -p HEAD
+```
 
 ## Branches
 
@@ -169,7 +206,13 @@ git commit -m "Document configuration options"
 git push -u origin update-docs
 ```
 
-To work on another existing branch in a separate folder, use `git worktree add ../other-folder branch-name`.
+### Open a second working folder
+
+Check out another existing branch in a separate folder while keeping this one open.
+
+```bash
+git worktree add ../other-folder branch-name
+```
 
 ### Merge locally or open a pull request
 
@@ -251,11 +294,15 @@ git diff --stat HEAD origin/main
 
 The log may list the entire old history. Look for work you still need. The diff compares the two committed snapshots. An empty diff means their files match.
 
+### Save local work
+
 **Stop if you have work to save.** Commit or stash edits first. Copy important ignored files elsewhere because `git stash -u` excludes them. A local backup branch keeps the old commits available for recovery. Keep it local, especially after a privacy rewrite.
 
 ```bash
 git branch backup-before-resync
 ```
+
+### Reset the current branch
 
 **Only run the reset when you want local `main` to match `origin/main` exactly.** It moves the current branch, discards staged and unstaged changes to tracked files, and can overwrite untracked or ignored files that block incoming paths.
 
@@ -265,4 +312,10 @@ git status
 git log -1 --oneline
 ```
 
-Check that the latest commit is the expected one. You can now pull and push normally. If you need a specific saved change, review it on the backup branch and use `git cherry-pick COMMIT_ID` to copy it without merging the old history.
+### Recover a saved change
+
+Verify the latest commit before resuming normal pulls and pushes. To recover a specific change, review it on your backup branch and replace `COMMIT_ID` with its ID.
+
+```bash
+git cherry-pick COMMIT_ID
+```
