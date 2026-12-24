@@ -1,33 +1,57 @@
+# Windows
 
-**Schedule a shutdown in Command Prompt**
+## Schedule a shutdown
 
-Save your work first. A nonzero timeout can force applications to close. Cancel a pending shutdown with `shutdown /a`.
+Run in Command Prompt to shut down in one hour (3,600 seconds). Save your work first because Windows can force applications to close. To cancel a pending shutdown, run `shutdown /a`.
 
+```bat
 shutdown -s -t 3600
-(3600 seconds == 1 hour)
+```
 
-**End a process by ID**
+## End a process by ID
 
-Replace `pid_number` with the target process ID.
+In Command Prompt, replace `pid_number` with the target process ID from Task Manager.
 
+```bat
 taskkill /PID pid_number
+```
 
-**Open the current user’s Startup folder**
+## Open the Startup folder
 
-Press Win + R and enter the following command.
+Press **Win + R**, enter the following command and press **Enter** to open the current user’s Startup folder.
 
+```text
 shell:startup
+```
 
-***POWERSHELL change date and time of file***
+## Select a file in PowerShell
 
-File path
+Replace the example path with your file’s path. Run this once, then use any of the timestamp commands below in the same PowerShell session.
+
+```powershell
 $f = Get-Item "C:/Users/<USER>/path/filename.ext"
+```
 
-Set “Created” date/time
+## Set the creation time
+
+Change the selected file’s **Created timestamp. Replace the example date and time with your own.
+
+```powershell
 $f.CreationTime    = "2025-04-18 11:41:09"
+```
 
-Set “Last modified” date/time
+## Set the last modified time
+
+Change the selected file’s **Modified timestamp. Replace the example date and time with your own.
+
+```powershell
 $f.LastWriteTime   = "2025-04-18 14:34:13"
+```
 
-Set “Last accessed” date/time
+## Set the last accessed time
+
+Change the selected file’s **Accessed timestamp. Replace the example date and time with your own.
+
+```powershell
 $f.LastAccessTime  = "2025-04-18 14:34:13"
+```

@@ -1,52 +1,130 @@
-Show the IPv4 address of interface `en0`. Your active interface may have another name.
-`ipconfig getifaddr en0`
+# macOS
 
-List cached IPv4 address mappings from the ARP table. Devices outside the cache will be missing.
-`arp -a`
+## Find your local IP address
 
-Add execute permission to files in a trusted app’s MacOS folder if the executable bit is missing.
-`chmod +x App_name.app/Contents/MacOS/*`
+Show the IPv4 address of `en0`. Replace it with your active network interface if needed.
 
-Unmount the named volume. Replace the example mount path first.
-
-diskutil unmount /Volumes/insertname
-
-**Legacy free-space overwrite.** Verify the disk identifier first. This can write across all free space on the selected volume. It is unreliable for SSDs and may be unsupported on APFS.
-
-diskutil secureErase freespace 1 /dev/disk3s4
-
-Show hidden files in Finder, then restart Finder to apply the preference.
-
-defaults write com.apple.finder AppleShowAllFiles YES
-
-killall Finder
-
-The first command sets a global window resize preference. The second removes the override. Run them separately.
+```bash
+ipconfig getifaddr en0
 ```
+
+## View the ARP cache
+
+List cached IPv4 addresses and their hardware addresses. Devices outside the cache will be missing.
+
+```bash
+arp -a
+```
+
+## Restore app execute permissions
+
+For a trusted app with missing execute permissions, replace `App_name.app` with its name and run this from the folder containing the app.
+
+```bash
+chmod +x App_name.app/Contents/MacOS/*
+```
+
+## Unmount a volume
+
+Replace `insertname` with the volume name. Quote the full path if it contains spaces.
+
+```bash
+diskutil unmount /Volumes/insertname
+```
+
+## Overwrite free space on a legacy disk
+
+> **Warning** — Verify the disk identifier first. This command writes across the selected volume’s free space. It is unreliable on SSDs and may be unsupported on APFS.
+
+```bash
+diskutil secureErase freespace 1 /dev/disk3s4
+```
+
+## Show hidden files in Finder
+
+Enable hidden files, then restart Finder to apply the change.
+
+```bash
+defaults write com.apple.finder AppleShowAllFiles YES
+killall Finder
+```
+
+## Change window resize speed
+
+Set a global preference for the window resize animation duration.
+
+```bash
 defaults write -g NSWindowResizeTime -float 0.003
+```
+
+## Restore the default resize speed
+
+Remove the custom animation duration to restore the system default.
+
+```bash
 defaults delete -g NSWindowResizeTime
 ```
 
-Show disk usage for each non-hidden item in the current directory.
-`du -sh *`
+## Check disk usage
 
-COPY FILES:
+Show the total size of each non-hidden item in the current directory.
+
+```bash
+du -sh *
 ```
+
+## Copy a folder
+
+Copy a folder and its contents recursively. Replace both example paths first.
+
+```bash
 cp -R ~/Path/Folder /Destination
+```
+
+## Copy files by extension
+
+Replace `.ext` with the extension you want to copy. The destination folder must already exist.
+
+```bash
 cp ~/Path/*.ext ~/Destination
 ```
 
-LOGIN IN OTHER MAC:
-`ssh user@computerName.local`
+## Connect to another Mac
 
-Append a local file to a remote file over SSH. Running this twice appends the same content twice.
-`cat ~/Path/file.ext | ssh user@computerName.local "cat >> ~/Path/file.ext"`
+Start an SSH session using the remote account name and host. Remote Login must be enabled on the other Mac.
 
-Speak the title and display an alert with the supplied message.
-`osascript -e 'say "<title>" without waiting until completion' -e 'tell application "System Events"' -e 'activate' -e 'display alert "<message>"' -e 'end tell'`
+```bash
+ssh user@computerName.local
+```
 
-Set the file’s access and modification times using a four-digit year, month, day, hour and minute. The command creates an empty file if the path does not exist.
-`touch -t YYYYMMDDhhmm /Path/file.ext`
+## Append a file over SSH
 
-**CloudKit cache cleanup.** This deletes matching local metadata cache files and stops `cloudd`. It can interrupt iCloud syncing. It does not restart Finder.
-`rm ~/Library/Caches/CloudKit/CloudKitMetadata*;killall cloudd`
+Append a local file to a remote file. Running this twice appends the same content twice.
+
+```bash
+cat ~/Path/file.ext | ssh user@computerName.local "cat >> ~/Path/file.ext"
+```
+
+## Display an alert
+
+Replace `<title>` and `<message>`. The Mac speaks the title while displaying the message.
+
+```bash
+osascript -e 'say "<title>" without waiting until completion' -e 'tell application "System Events"' -e 'activate' -e 'display alert "<message>"' -e 'end tell'
+```
+
+## Set access and modification times
+
+Replace `YYYYMMDDhhmm` with the year, month, day, hour and minute. The command creates an empty file if the path does not exist.
+
+```bash
+touch -t YYYYMMDDhhmm /Path/file.ext
+```
+
+## Clear CloudKit metadata caches
+
+> **Warning** — This deletes matching local cache files and stops `cloudd`. It can interrupt iCloud syncing and does not restart Finder.
+
+```bash
+rm ~/Library/Caches/CloudKit/CloudKitMetadata*;killall cloudd
+```
