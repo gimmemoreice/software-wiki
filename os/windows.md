@@ -52,12 +52,12 @@ Save the chosen `.bat` file in the folder where you keep your projects and doubl
 
 ### Solo project
 
-Run [file_structure_solo.bat](file_structure_solo.bat) to create `000_newproject_solo`. Keep working files in `work`, previews in `review` and deliverables in `publish`. Duplicate the `SH000` folders under animation and compositing for each shot.
+Run [file_structure_solo.bat](project_templates/file_structure_solo.bat) to create `000_newproject_solo`. Keep working files in `work`, previews in `review` and deliverables in `publish`. Duplicate the `SH000` folders under animation and compositing for each shot.
 
 ### Studio project
 
-Run [file_structure_studio.bat](file_structure_studio.bat) to create `000_newproject_studio`. It separates preproduction, postproduction and final delivery. Use `CLIENT-IN` for incoming assets and rename the `yyyymmdd` folder in `CLIENT-OUT` for each delivery date.
+Run [file_structure_studio.bat](project_templates/file_structure_studio.bat) to create `000_newproject_studio`. It separates preproduction, postproduction and final delivery. Use `CLIENT-IN` for incoming assets and rename the `yyyymmdd` folder in `CLIENT-OUT` for each delivery date.
 
 ### BRUT project
 
-Run [file_structure_brut.bat](file_structure_brut.bat) to create `000_blankproject_brut`. It organizes production documents, storyboards, animatics, design, animation, color, compositing, edit, sound, dailies and masters by department. Rename the `artist_name` and `sh010_shotname` placeholders for your team and shots.
+Run [file_structure_brut.bat](project_templates/file_structure_brut.bat) to create `000_blankproject_brut`. It organizes production documents, storyboards, animatics, design, animation, color, compositing, edit, sound, dailies and masters by department. Rename the `artist_name` and `sh010_shotname` placeholders for your team and shots.
