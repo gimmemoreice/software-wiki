@@ -1,10 +1,8 @@
 # Scaled Text Width and Height
 
-Replace `Layer Name` with the name of your text layer. Each expression measures one dimension using the layer’s own scale. Parent transforms and rotation are excluded.
+Replace `Layer Name` with your text layer’s name. Each expression multiplies the content bounds by the layer’s scale on the corresponding axis, excluding rotation and parent transforms. For example, a 200 px line at 150% horizontal scale measures 300 px.
 
-## Width
-
-Multiplies the text bounds’ width by the layer’s horizontal scale. A 200 px line at 150% scale measures 300 px.
+**Width**
 
 ```js
 targetLayer = thisComp.layer("Layer Name");
@@ -15,9 +13,7 @@ finalSize = w + p * w;
 finalSize
 ```
 
-## Height
-
-Multiplies the text bounds’ height by the layer’s vertical scale. An 80 px line at 50% vertical scale measures 40 px.
+**Height**
 
 ```js
 targetLayer = thisComp.layer("Layer Name");

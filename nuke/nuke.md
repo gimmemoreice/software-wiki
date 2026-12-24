@@ -12,9 +12,11 @@ Enter this in a numeric knob’s expression editor. Frames 1–7 return 0–6, t
 
 Run these snippets in Nuke’s Script Editor.
 
-### Reload selected Read nodes
+### Reload Read nodes
 
-Refresh the source footage of selected Read nodes. Other selected node types are skipped.
+Choose which Read nodes to refresh in the current group. The first script skips selected nodes of other types.
+
+**Selected Read nodes only**
 
 ```python
 for n in nuke.selectedNodes():
@@ -22,9 +24,7 @@ for n in nuke.selectedNodes():
         n["reload"].execute()
 ```
 
-### Reload all Read nodes
-
-Refresh every Read node in the current group, including unselected nodes.
+**All Read nodes in the current group**
 
 ```python
 for r in nuke.allNodes("Read"):

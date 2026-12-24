@@ -49,17 +49,17 @@ defaults write com.apple.finder AppleShowAllFiles YES
 killall Finder
 ```
 
-## Change window resize speed
+## Window resize speed
 
-Set a global preference for the window resize animation duration.
+Choose one command to change the global window resize animation or restore the system default.
+
+**Set the animation duration to 0.003 seconds**
 
 ```bash
 defaults write -g NSWindowResizeTime -float 0.003
 ```
 
-## Restore the default resize speed
-
-Remove the custom animation duration to restore the system default.
+**Restore the default duration**
 
 ```bash
 defaults delete -g NSWindowResizeTime

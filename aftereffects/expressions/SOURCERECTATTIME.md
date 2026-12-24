@@ -1,18 +1,14 @@
 # sourceRectAtTime
 
-Use these measurements for text or shape layers in their own coordinate space.
+Measure the current text or shape layer’s content in pixels before layer transforms. Use width to fit a background to a line of text and height to adjust it as you add lines.
 
-## Width
-
-Returns the width of the current layer’s content in pixels before layer transforms. Use it to size a text background horizontally.
+**Width**
 
 ```js
 sourceRectAtTime().width
 ```
 
-## Height
-
-Returns the height of the current layer’s content in pixels before layer transforms. Use it to adjust a background as lines of text are added.
+**Height**
 
 ```js
 sourceRectAtTime().height

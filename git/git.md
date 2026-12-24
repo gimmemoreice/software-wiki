@@ -89,15 +89,15 @@ git sparse-checkout list
 
 ### Exclude folders at any depth
 
-Use `**/` to match zero or more parent folders. This excludes `projects/`, `aftereffects/projects/` and `houdini/examples/projects/` while keeping the other files in those software folders.
+Use `**/` to match zero or more parent folders. Choose one command and include all the exclusions you need because each `set` replaces the previous rules.
+
+**Exclude `projects`** at the root and in nested paths such as `houdini/examples/projects/`.
 
 ```powershell
 git sparse-checkout set --no-cone '/*' '!**/projects/'
 ```
 
-### Exclude several folder names
-
-To exclude multiple folder names at any depth, add one quoted pattern per name. Include all the exclusions you want in the same command because `set` replaces the previous rules.
+**Exclude both `projects` and `assets`** by adding one quoted pattern per folder name.
 
 ```powershell
 git sparse-checkout set --no-cone '/*' '!**/projects/' '!**/assets/'
@@ -175,9 +175,9 @@ Choose individual changes for the next commit. If you edit a file again, stage a
 git add -p
 ```
 
-### Inspect history
+### Inspect history and commits
 
-List recent commits, inspect the latest change, trace edits to the README and check the remote URLs.
+List recent commits, inspect the latest change, trace edits to `README.md` and check the remote URLs.
 
 ```bash
 git log --oneline --graph --decorate -15
@@ -186,9 +186,7 @@ git log --oneline -- README.md
 git remote -v
 ```
 
-### Inspect a commit object
-
-Git stores file contents as blobs and directory listings as trees. View the latest commit’s tree reference, parents, author and message.
+**Inspect the latest commit object** to see its tree reference, parents, author and message.
 
 ```bash
 git cat-file -p HEAD

@@ -12,17 +12,17 @@ Run in a terminal to encode numbered JPEGs starting at frame 1001 as a silent 24
 ffmpeg -framerate 24 -start_number 1001 -i "myImageSeq_v000.%04d.jpg" -c:v libx264 -pix_fmt yuv420p "myImageSeq-v000.mp4"
 ```
 
-### Resize to 1920 × 1080
+### Resize video
 
-Scale to fit and pad with black bars when the source has a different aspect ratio. Both resize examples assume square pixels.
+Choose the output resolution. Both commands scale the video to fit, preserve its aspect ratio and add black bars where needed to fill the frame. They assume square pixels.
+
+**1920 × 1080**
 
 ```bash
 ffmpeg -i "original.mp4" -vf "scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:(oh-ih)/2" "converted1080p.mp4"
 ```
 
-### Resize to 1280 × 720
-
-Use the same fit and padding at 720p.
+**1280 × 720**
 
 ```bash
 ffmpeg -i "original.mp4" -vf "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2" "converted720p.mp4"
