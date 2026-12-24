@@ -11,17 +11,17 @@ for n in nuke.selectedNodes():
 ### Reload all read nodes
 ```
 for r in nuke.allNodes("Read"):
-r["reload"].execute()
+    r["reload"].execute()
 ```
 
 ### Blur
 ```
-for node in nuke.allNodes(‘Blur’):
-node[‘size’].setValue(20)
+for node in nuke.allNodes('Blur'):
+    node['size'].setValue(20)
 ```
 
 ### CROP
 ```
-for node in nuke.allNodes(‘Crop’):
-node[‘reformat’].setValue(0)
+for node in nuke.allNodes('Crop'):
+    node['reformat'].setValue(0)
 ```

@@ -17,7 +17,7 @@ if (pointToAdd == @ptnum){
 Removes points whose random value falls below `threshold`. A threshold of 0.25 removes roughly a quarter. Change `seed` for a different selection.
 
 ```c
-float threshold = chf("threshold"); 
+float threshold = chf("threshold");
 int seed = chi("seed");
 
 if (rand(@ptnum + seed) < threshold){

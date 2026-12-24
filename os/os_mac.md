@@ -34,13 +34,13 @@ LOGIN IN OTHER MAC:
 `ssh user@computerName.local`
 
 SEND FILE TO OTHER MAC:
-`cat ~/Path/file.ext | ssh user@computerName.local"cat >> ~/Path/file.ext”`
+`cat ~/Path/file.ext | ssh user@computerName.local "cat >> ~/Path/file.ext"`
 
 POP UP WINDOW:
-`osascript -e 'say “<title>” without waiting until completion' -e 'tell application "System Events"' -e 'activate' -e 'display alert “<message>”’ -e 'end'`
+`osascript -e 'say "<title>" without waiting until completion' -e 'tell application "System Events"' -e 'activate' -e 'display alert "<message>"' -e 'end tell'`
 
 MODIFY CREATION DATE:
-`touch –t YYYYMMDDhhmm /Path/file.ext`
+`touch -t YYYYMMDDhhmm /Path/file.ext`
 
 REFRESH SLOW FINDER
 `rm ~/Library/Caches/CloudKit/CloudKitMetadata*;killall cloudd`

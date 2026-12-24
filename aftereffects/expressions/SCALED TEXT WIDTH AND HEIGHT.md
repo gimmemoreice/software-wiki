@@ -7,10 +7,10 @@ Replace `Layer Name` with your text layer. Both original snippets use curly quot
 Multiplies the text bounds’ width by the layer’s horizontal scale. A 200 px line at 150% scale measures 300 px.
 
 ```js
-targetLayer = thisComp.layer(“Layer Name”);
+targetLayer = thisComp.layer("Layer Name");
 w = targetLayer.sourceRectAtTime().width;
 s = targetLayer.transform.scale[0];
-p = (s – 100)* .01;
+p = (s - 100)* .01;
 finalSize = w + p * w;
 finalSize
 ```
@@ -20,10 +20,10 @@ finalSize
 Uses vertical scale to calculate the displayed text height. In the original below, replace `w` with `h` in the `finalSize` calculation before use.
 
 ```js
-targetLayer = thisComp.layer(“Layer Name”);
+targetLayer = thisComp.layer("Layer Name");
 h = targetLayer.sourceRectAtTime().height;
 s = targetLayer.transform.scale[1];
-p = (s – 100)* .01;
-finalSize = w + p * h;
+p = (s - 100)* .01;
+finalSize = h + p * h;
 finalSize
 ```
