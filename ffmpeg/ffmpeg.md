@@ -82,13 +82,13 @@ The script saves one GIF beside each video or sequence folder.
 
 ### Turn an image sequence into an MP4
 
-Drag one or more sequence folders onto [imgSeq_to_h264.bat](imgSeq_to_h264.bat). Enter the playback frame rate or press Enter for 24 fps. The script sorts frames numerically and writes a silent H.264 MP4 beside each folder. For example, a sequence starting with `shot_0001.png` produces `shot.mp4`.
+Drag one or more sequence folders onto [img_seq_to_h264.bat](img_seq_to_h264.bat). Enter the playback frame rate or press Enter for 24 fps. The script sorts frames numerically and writes a silent H.264 MP4 beside each folder. For example, a sequence starting with `shot_0001.png` produces `shot.mp4`.
 
 **For both GIF and MP4 sequences**, keep one sequence per folder. The scripts read JPEG, PNG, TIFF and EXR files. For ACEScg EXRs, place [ACEScg_to_sRGB.cube](ACEScg_to_sRGB.cube) beside the script. If the first frame is an EXR, the script applies the LUT automatically when present. Without it, the script warns and continues without the color conversion.
 
 ### Extract PNG frames from a video
 
-Drag one or more videos onto [video_to_imgSeq.bat](video_to_imgSeq.bat). Each video gets its own folder beside the source. For example, `shot.mov` produces `shot/shot_0001.png`, `shot/shot_0002.png` and so on.
+Drag one or more videos onto [video_to_img_seq.bat](video_to_img_seq.bat). Each video gets its own folder beside the source. For example, `shot.mov` produces `shot/shot_0001.png`, `shot/shot_0002.png` and so on.
 
 ### Convert videos to H.264 MP4
 
