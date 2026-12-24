@@ -1,6 +1,6 @@
 # Time Remap Rig
 
-Maps a slider from 0 to 100 across three Time Remap keyframes. The middle keyframe lands at 50. Replace the placeholder with your slider reference.
+Add a **Slider Control** to the same layer and apply this expression to **Time Remap** with at least three keyframes. Slider values of 0, 50 and 100 select the first, second and third keyframe values. Intermediate values blend linearly between them.
 
 ```js
 s = effect("Slider Control")("Slider").value;

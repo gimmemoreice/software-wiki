@@ -1,6 +1,6 @@
 # Secondary Sampling
 
-With Pixel Oracle set to **Variance**, use this in **Minimum Samples** to take the square root of the pixel sample count with a lower bound of 1. Replace the curly quotes with straight quotes before use.
+With **Pixel Oracle** set to **Variance**, enter this expression in **Minimum Samples**. It returns the square root of `samplesperpixel` with a minimum of 1. For example, 64 samples per pixel gives a minimum of 8.
 
 ```text
 max(1, sqrt(ch("samplesperpixel")))

@@ -2,7 +2,7 @@
 
 ## Primitive count
 
-Returns the number of primitives at the referenced SOP. Replace the curly quotes with straight quotes in Houdini.
+Returns the primitive count of the sibling SOP named `OUT_node`. Replace the name with your target SOP.
 
 ```text
 nprims("../OUT_node")
@@ -10,7 +10,7 @@ nprims("../OUT_node")
 
 ## Detail attribute
 
-Reads component 0 of a detail attribute in an HScript parameter. Replace the example path, including its stray space, and `attname`.
+Reads component 0 of a detail attribute in an HScript parameter. Replace `../path_to_node` with the SOP path and `attname` with the attribute name.
 
 ```text
 detail("../path_to_node", "attname", 0)
@@ -18,7 +18,7 @@ detail("../path_to_node", "attname", 0)
 
 ## Point position
 
-Reads the X coordinate of a point. Supply the point number and use component 1 or 2 for Y or Z.
+Reads the X coordinate of point 0. The second argument selects the point. Set the last argument to 1 for Y or 2 for Z.
 
 ```text
 point("../path_to_node", 0, "P", 0)

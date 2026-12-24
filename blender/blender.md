@@ -14,7 +14,7 @@ cd "C:\Program Files\Blender Foundation\Blender X.X"
 blender -b "C:\Users\TheUser\The Folder\The Blender File 01.blend" -a
 blender -b "C:\Users\TheUser\The Folder\The Blender File 02.blend" -a
 
-Multiple scenes
+Render two scenes from one file by selecting each scene before its render command.
 blender -b file.blend -S Scene1 -a -S Scene2 -a
 
 cd "C:\Program Files\Blender Foundation\Blender X.X"

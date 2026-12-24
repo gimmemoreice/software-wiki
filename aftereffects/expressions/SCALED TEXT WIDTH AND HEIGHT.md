@@ -1,6 +1,6 @@
 # Scaled Text Width and Height
 
-Replace `Layer Name` with your text layer. Both original snippets use curly quotes and an en dash. Change these to straight quotes and a minus sign before pasting into After Effects.
+Replace `Layer Name` with the name of your text layer. Each expression measures one dimension using the layer’s own scale. Parent transforms and rotation are excluded.
 
 ## Width
 
@@ -17,7 +17,7 @@ finalSize
 
 ## Height
 
-Uses vertical scale to calculate the displayed text height. In the original below, replace `w` with `h` in the `finalSize` calculation before use.
+Multiplies the text bounds’ height by the layer’s vertical scale. An 80 px line at 50% vertical scale measures 40 px.
 
 ```js
 targetLayer = thisComp.layer("Layer Name");

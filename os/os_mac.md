@@ -33,13 +33,13 @@ cp ~/Path/*.ext ~/Destination
 LOGIN IN OTHER MAC:
 `ssh user@computerName.local`
 
-SEND FILE TO OTHER MAC:
+Append a local file to a remote file over SSH. Running this twice appends the same content twice.
 `cat ~/Path/file.ext | ssh user@computerName.local "cat >> ~/Path/file.ext"`
 
-POP UP WINDOW:
+Speak the title and display an alert with the supplied message.
 `osascript -e 'say "<title>" without waiting until completion' -e 'tell application "System Events"' -e 'activate' -e 'display alert "<message>"' -e 'end tell'`
 
-MODIFY CREATION DATE:
+Set the file’s access and modification times using a four-digit year, month, day, hour and minute. The command creates an empty file if the path does not exist.
 `touch -t YYYYMMDDhhmm /Path/file.ext`
 
 REFRESH SLOW FINDER
