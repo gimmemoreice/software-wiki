@@ -68,6 +68,22 @@ git sparse-checkout set --no-cone '/*' '!/projects/'
 
 Each `set` replaces the previous selection. Run `git sparse-checkout list` to inspect it. Future pulls respect the selection automatically.
 
+### Exclude folders at any depth
+
+Use `**/` to match zero or more parent folders. This excludes `projects/`, `aftereffects/projects/` and `houdini/examples/projects/` while keeping the other files in those software folders.
+
+```powershell
+git sparse-checkout set --no-cone '/*' '!**/projects/'
+```
+
+To exclude multiple folder names at any depth, add one quoted pattern per name. Include all the exclusions you want in the same command because `set` replaces the previous rules.
+
+```powershell
+git sparse-checkout set --no-cone '/*' '!**/projects/' '!**/assets/'
+```
+
+These rules also apply to matching folders added in future pulls. The trailing slash limits each exclusion to directories, so files like `projects.md` stay visible.
+
 ### Include selected folders
 
 For a directory list, use cone mode. This example keeps everything under `docs` and `scripts`, plus files at the repository root. For nested selections, Git also includes files directly inside each parent directory.
