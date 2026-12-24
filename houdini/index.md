@@ -18,7 +18,7 @@
 - [Curve Growth and Unfolding](wrangles/curve_growth_and_unfolding.md)
 - [Point Selection and Deletion](wrangles/point_selection_and_deletion.md)
 - [Polygon Centres](wrangles/polygon_centres.md)
-- [Scale Intensity and Clusters](wrangles/scale_intensity_and_clusters.md)
+- [Scale, Intensity and Clusters](wrangles/scale_intensity_and_clusters.md)
 - [Texture Path by Index](wrangles/texture_path_by_index.md)
 
 ## Python
@@ -32,4 +32,4 @@
 
 ## TOPs
 
-- [Batch Remove RAT Files](tops/batch_remove_rat_files.md)
+- [Batch Removal of RAT Files](tops/batch_remove_rat_files.md)

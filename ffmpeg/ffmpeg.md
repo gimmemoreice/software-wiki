@@ -4,7 +4,7 @@
 
 ## Command-line snippets
 
-### Image sequence to video
+### Convert an image sequence to video
 
 Run in a terminal to encode numbered JPEGs starting at frame 1001 as a silent 24 fps H.264 video. Use even image dimensions for 4:2:0 output. Inside a Windows batch file, write `%%04d` instead of `%04d`.
 
@@ -36,7 +36,7 @@ Encode H.264 video at a target of 20 Mb/s and any audio as 128 kb/s AAC.
 ffmpeg -i "original.mov" -c:v libx264 -b:v 20000k -c:a aac -b:a 128k "converted.mp4"
 ```
 
-### Video to GIF
+### Convert a video to GIF
 
 Resample to 12 fps at the original playback speed, then resize to 720 pixels high. GIF timing rounds to hundredths of a second.
 
@@ -44,7 +44,7 @@ Resample to 12 fps at the original playback speed, then resize to 720 pixels hig
 ffmpeg -i "original.mp4" -vf "fps=12,scale=-1:720" "720p12fps.gif"
 ```
 
-### Center a square crop
+### Apply a centered square crop
 
 Use the shorter side, rounded down to an even number of pixels.
 
@@ -52,7 +52,7 @@ Use the shorter side, rounded down to an even number of pixels.
 ffmpeg -i "original.mp4" -vf "crop='trunc(min(iw,ih)/2)*2':ow" "square.mp4"
 ```
 
-### Center a 4:3 crop
+### Apply a centered 4:3 crop
 
 Fit the largest centered 4:3 rectangle with even dimensions inside a square-pixel source. Each unit is 8 pixels wide and 6 high. A 1920 × 1080 frame yields 1440 × 1080.
 
@@ -74,13 +74,13 @@ Download the linked `.bat` file and add FFmpeg’s `bin` folder to your Windows 
 
 **These scripts overwrite existing outputs without asking.** Check the destination before running them, especially when converting a PNG sequence back to MP4.
 
-### Make a looping GIF
+### Create a looping GIF
 
 Drag videos or image sequence folders onto [gif.bat](gif.bat). For sequences, enter the source frame rate (default 24 fps). Then choose the GIF frame rate and width. Press Enter for 15 fps and 480 pixels wide, or enter `0` at either prompt to keep that source setting.
 
 The script saves one GIF beside each video or sequence folder.
 
-### Turn an image sequence into an MP4
+### Convert an image sequence to MP4
 
 Drag one or more sequence folders onto [img_seq_to_h264.bat](img_seq_to_h264.bat). Enter the playback frame rate or press Enter for 24 fps. The script sorts frames numerically and writes a silent H.264 MP4 beside each folder. For example, a sequence starting with `shot_0001.png` produces `shot.mp4`.
 

@@ -12,7 +12,7 @@ if (pointToAdd == @ptnum){
 }
 ```
 
-## Random deletion
+## Delete points randomly
 
 Removes points whose random value falls below `threshold`. A threshold of 0.25 removes roughly a quarter. Change `seed` for a different selection.
 

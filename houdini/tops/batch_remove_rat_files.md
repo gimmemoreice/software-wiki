@@ -1,4 +1,4 @@
-# Batch Remove RAT Files
+# Batch Removal of RAT Files
 
 In a TOP network, wire the output of **File Pattern** directly into **File Remove**. Each matching file becomes an upstream output that File Remove can delete.
 

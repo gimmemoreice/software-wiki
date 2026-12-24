@@ -1,6 +1,6 @@
-# Look At 2D
+# 2D Look At
 
-## Using sub
+## Calculate rotation using `sub()`
 
 Apply to Rotation to aim the positive X axis at `lookAtme`. Both layers need positions in the same coordinate space.
 
@@ -13,7 +13,7 @@ ang = radiansToDegrees(angle);
 ang % 360;
 ```
 
-## Using vector subtraction
+## Calculate rotation using vector subtraction
 
 Targets `selectedObject` directly. Add a fixed angle if the artwork faces a different direction.
 

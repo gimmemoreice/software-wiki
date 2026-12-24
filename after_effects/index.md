@@ -2,7 +2,7 @@
 
 [Motion and tracking](#motion-and-tracking) · [Space and scale](#space-and-scale) · [Text and dimensions](#text-and-dimensions) · [Time and audio](#time-and-audio) · [Layer and comp names](#layer-and-comp-names) · [Color and data](#color-and-data) · [Troubleshooting](#troubleshooting)
 
-[Terminal background rendering](background_rendering.md)
+[Background Rendering](background_rendering.md)
 
 ## Expressions
 
@@ -17,7 +17,7 @@
 - [Beam Effect](expressions/beam_effect.md)
 - [Loop Wiggle](expressions/loop_wiggle.md)
 - [Circular Motion](expressions/circular_motion.md)
-- [Look At 2D](expressions/look_at_2d.md)
+- [2D Look At](expressions/look_at_2d.md)
 - [Grid Layout and Motion](expressions/grid_layout_and_motion.md)
 - [Move Between Positions](expressions/move_between_positions.md)
 
@@ -25,7 +25,7 @@
 
 - [Link Scale to Layer Z](expressions/link_scale_to_layer_z.md)
 - [Duik Scale Z-Link](expressions/duik_scale_z_link.md)
-- [Coordinate conversions (toComp, toWorld, fromComp)](expressions/coordinate_conversions.md)
+- [Coordinate Conversions](expressions/coordinate_conversions.md)
 - [Keep Stroke Width](expressions/keep_stroke_width.md)
 - [Shader Effector](expressions/shader_effector.md)
 - [Maintain Scale When Parented](expressions/maintain_scale_when_parented.md)
@@ -36,7 +36,7 @@
 
 - [Text Line Break](expressions/text_line_break.md)
 - [Scaled Text Width and Height](expressions/scaled_text_width_and_height.md)
-- [sourceRectAtTime](expressions/source_rect_at_time.md)
+- [`sourceRectAtTime()`](expressions/source_rect_at_time.md)
 - [Get Current Date](expressions/get_current_date.md)
 - [Markers to Text](expressions/markers_to_text.md)
 - [Words from a List](expressions/words_from_a_list.md)

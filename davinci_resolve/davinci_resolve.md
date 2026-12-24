@@ -1,4 +1,4 @@
-# DaVinci Resolve · Fusion
+# DaVinci Resolve — Fusion
 
 ## Cinema 4D motion vector channel
 

@@ -1,6 +1,6 @@
 # Point Orientation and Normals
 
-## Random rotation
+## Apply a random rotation
 
 Builds `orient` from each point’s normal and up vector, then adds a random local rotation around `axis`. Set `angle` in degrees.
 

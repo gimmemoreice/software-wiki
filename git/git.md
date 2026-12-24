@@ -1,4 +1,4 @@
-# Git cheat sheet
+# Git Cheat Sheet
 
 [How Git works](#how-git-works) · [Setup](#setup) · [Sparse checkout](#choose-files-with-sparse-checkout) · [Daily workflow](#daily-workflow) · [Branches](#branches) · [Undo changes](#undo-changes) · [Troubleshooting a rejected push](#troubleshooting-a-rejected-push) · [Resync after a history rewrite](#resync-after-a-history-rewrite)
 

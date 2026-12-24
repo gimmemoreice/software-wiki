@@ -1,4 +1,4 @@
-# Background rendering
+# Background Rendering
 
 Save the project with the desired compositions queued for rendering. Update the installation and project paths for your machine.
 

@@ -1,6 +1,6 @@
 # Node Names and Strings
 
-## Parent node
+## Get the parent node name
 
 Returns the name of the container one level above the current node. Use it to build labels or output paths.
 

@@ -1,6 +1,6 @@
-# Scale Intensity and Clusters
+# Scale, Intensity and Clusters
 
-## Random scale
+## Randomize point scale
 
 Multiplies `pscale` on a random subset of points. Set the fraction with `threshold` and change `seed` to reshuffle it.
 
@@ -19,7 +19,7 @@ Sets each point’s scale to 1. The new intensity is the `intensity` channel val
 @intensity = clamp(fit01(rand(@ptnum),0,0.5) + chf('intensity'),0,1);
 ```
 
-## Clusters from noise
+## Generate clusters from noise
 
 Divides noise values into integer `species` IDs. For four clusters, values from 0 up to but excluding 1 map to IDs 0 through 3.
 

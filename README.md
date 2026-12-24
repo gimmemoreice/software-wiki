@@ -23,4 +23,4 @@ I update this library as I discover new techniques and develop new tools.
 | --- | --- |
 | [macOS](os/macos.md) | Networking, applications, disks, Finder preferences, file management, SSH and system utilities |
 | [Windows](os/windows.md) | [Command-line snippets](os/windows.md#command-line-snippets) for Command Prompt and PowerShell, startup shortcuts and [project folder templates](os/windows.md#windows-batch-files) |
-| [Regular expressions](os/regex.md) | Matching text between parentheses or after a colon |
+| [Regular Expressions](os/regex.md) | Matching text between parentheses or after a colon |
