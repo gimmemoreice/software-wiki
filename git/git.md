@@ -2,7 +2,7 @@
 
 Git records versions of files in a repository. You can review changes, undo mistakes and share work through a remote host such as GitHub.
 
-[Setup](#setup) · [Daily workflow](#daily-workflow) · [Branches](#branches) · [Undo changes](#undo-changes) · [Resync after a history rewrite](#resync-after-a-history-rewrite)
+[Setup](#setup) · [Sparse checkout](#choose-files-with-sparse-checkout) · [Daily workflow](#daily-workflow) · [Branches](#branches) · [Undo changes](#undo-changes) · [Resync after a history rewrite](#resync-after-a-history-rewrite)
 
 ## How Git works
 
@@ -47,6 +47,52 @@ git push -u origin main
 ```
 
 If the remote moves, update its address with `git remote set-url origin https://github.com/OWNER/NEW-NAME.git`.
+
+## Choose files with sparse checkout
+
+Use sparse checkout to keep only the files you need in your working folder. `git pull` still updates the branch, including changes to excluded paths. In a normal clone, Git still downloads their contents. For a smaller initial download, use a partial clone as shown below.
+
+Run the commands from the repository root. Commit or stash edits first. Changing the selection can remove tracked files from disk. The selection stays local to this working copy.
+
+### Keep everything except one folder
+
+In PowerShell, use single quotes to pass the patterns literally. On modern Git, `set` also enables sparse checkout.
+
+```powershell
+git sparse-checkout set --no-cone '/*' '!/projects/'
+```
+
+- `/*` includes everything under the repository root.
+- `!/projects/` excludes the top-level `projects` folder. A nested folder such as `docs/projects` stays visible.
+- To exclude a single file instead, use `git sparse-checkout set --no-cone '/*' '!/notes.txt'`.
+
+Each `set` replaces the previous selection. Run `git sparse-checkout list` to inspect it. Future pulls respect the selection automatically.
+
+### Include selected folders
+
+For a directory list, use cone mode. This example keeps everything under `docs` and `scripts`, plus files at the repository root. For nested selections, Git also includes files directly inside each parent directory.
+
+```powershell
+git sparse-checkout set --cone docs scripts
+```
+
+### Reduce the initial download
+
+When cloning from a server that supports partial clones, `--filter=blob:none` defers file contents until Git needs them. Start with root files, then select the folders you want. Git may download more contents later as you switch branches or inspect history.
+
+```powershell
+git clone --filter=blob:none --sparse https://github.com/OWNER/REPO.git
+cd REPO
+git sparse-checkout set --cone docs scripts
+```
+
+### Restore all tracked files
+
+Disable sparse checkout to bring back the full working folder at the current commit.
+
+```powershell
+git sparse-checkout disable
+```
 
 ## Daily workflow
 
