@@ -88,7 +88,7 @@ Drag one or more videos onto [video_to_imgSeq.bat](video_to_imgSeq.bat). Each vi
 
 ### Convert videos to H.264 MP4
 
-Drag one or more videos onto [video_transcode.bat](video_transcode.bat) or [transcode.bat](transcode.bat). Both use the same encoding settings and convert any audio to AAC. Choose once for the whole batch. Each MP4 appears beside its source.
+Drag one or more videos onto [video_transcode.bat](video_transcode.bat) and choose a resolution for the whole batch. The script encodes H.264 video, converts any audio to AAC and saves each MP4 beside its source.
 
 | Key | Size | Example output |
 | --- | --- | --- |
