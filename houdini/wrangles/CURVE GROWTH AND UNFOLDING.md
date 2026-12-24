@@ -31,16 +31,15 @@ rotate(4@localtransform, angle, @N);
 
 ## Chain unfold
 
-Rotates positions and normals progressively from minimum to maximum Z. Check the axis control before use. The snippet reads a scalar with `chf`, while an axis direction needs a vector such as `chv('axis')`.
+Run over points. Set the vector parameter `axis` to a direction such as (0, 1, 0). Points at minimum Z stay fixed. Those at maximum Z rotate around the origin by the full `rotate` angle in degrees. A zero axis leaves the geometry unchanged.
 
 ```c
-// Rotates points and normals multiplied by a gradient in Z
-
-matrix m = ident();
-vector mask = relpointbbox(0, @P);
-
-rotate(m, radians(chf('rotate')) * mask.z, normalize(chf('axis')));
-
-@P *= m;
-@N *= m;
+vector axis = chv("axis");
+if (length(axis) > 0) {
+    vector mask = relpointbbox(0, @P);
+    matrix3 m = ident();
+    rotate(m, radians(chf("rotate")) * mask.z, normalize(axis));
+    @P *= m;
+    @N *= m;
+}
 ```

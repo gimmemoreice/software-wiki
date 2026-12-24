@@ -1,21 +1,17 @@
 # Rotate Position
 
-Offsets layers around the origin in the XY plane with Z fixed at zero. The expression divides the circle into one fewer slot than the total layer count. Put the controller last and use one animated layer per slot. On `Controller`, set `Radius`, `Speed` in degrees per second, and `Angle Control` for the starting angle.
+Apply to Position on consecutive unparented layers. Set `first` and `count` to the starting layer index and the number of orbiting layers. On a separate `Controller` layer, add sliders named `Radius` and `Speed` (degrees per second) plus an Angle Control. The orbit starts with its center at the top-left corner of the comp. Edit `center` to move it. A 3D layer keeps its Z position.
 
 ```js
-Radius = thisComp.layer("Controller").effect("Radius")("Slider");
-Speed = thisComp.layer("Controller").effect("Speed")("Slider");
-AngleControl = thisComp.layer("Controller").effect("Angle Control")("Angle");
-center = [0,0];
-n = thisComp.numLayers-1;
-h = 360;
-
-
-distribution = h - (h/n*index); 
-RotationOffset = distribution+thisComp.layer("Controller").effect("Angle Control")("Angle");
-angle = time * Speed + RotationOffset;
-x = Radius * Math.cos(degreesToRadians(angle));
-z = Radius * Math.sin(degreesToRadians(angle)); 
-
-add(center, [x,z,0]);
+var first = 1;
+var count = 8;
+var center = [0, 0];
+var ctrl = thisComp.layer("Controller");
+var radius = ctrl.effect("Radius")("Slider").value;
+var speed = ctrl.effect("Speed")("Slider").value;
+var offset = ctrl.effect("Angle Control")("Angle").value;
+var angle = degreesToRadians(time * speed + offset - 360 * (index - first) / count);
+var x = center[0] + radius * Math.cos(angle);
+var y = center[1] + radius * Math.sin(angle);
+value.length === 3 ? [x, y, value[2]] : [x, y];
 ```

@@ -1,11 +1,14 @@
 # Align to Spline
 
-Replace the layer name with the layer containing `Mask 1`. Index 1 samples 10% of the path length. Index 10 and higher sample the endpoint. The result is in mask-layer coordinates, so align the coordinate spaces before applying it directly to Position.
+Apply to 2D Position on consecutive layers. Set `first` to the first participating layer index and `count` to the number of layers. Put `Mask 1` on a separate 2D layer named `Path`. Open paths include both endpoints. Closed paths skip the duplicate endpoint. The result accounts for a 2D parent.
 
 ```js
-pos = linear(index, 0, 10, 0, 1); // 10 is total number elements you want on the path
-
-myPath = thisComp.layer("insert layer name here").mask("Mask 1").maskPath;
-
-myPath.pointOnPath(percentage = pos, t = time);
+var guide = thisComp.layer("Path");
+var path = guide.mask("Mask 1").maskPath;
+var first = 1;
+var count = 10;
+var steps = Math.max(1, path.isClosed() ? count : count - 1);
+var u = clamp(index - first, 0, count - 1) / steps;
+var point = guide.toComp(path.pointOnPath(u));
+hasParent ? parent.fromComp(point) : point;
 ```

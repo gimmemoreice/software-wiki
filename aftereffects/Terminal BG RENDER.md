@@ -1,16 +1,25 @@
-On Windows, append the quoted path to your project after `-project` before running the command in Command Prompt. Adjust the installation path for your After Effects version.
-`"C:/Program Files/Adobe/Adobe After Effects 2025/Support Files/aerender.exe" -project`
+# Background rendering
 
-On macOS, adjust the application path for your installed version.
-Save the following code into the user directory and name it “aerender"
-    #! /bin/bash
-    /Applications/Adobe\ After\ Effects\ CC\ 2019/aerender -project "$1"
+Save the project with the desired compositions queued for rendering. Update the installation and project paths for your machine.
 
-Open Terminal and type 
-    ls -l
+## Windows Command Prompt
 
-You should see your “aerender” file at the end of the list. Now type:
-    chmod +x aerender
+```bat
+"C:\Program Files\Adobe\Adobe After Effects 2025\Support Files\aerender.exe" -project "C:\Projects\Example.aep"
+```
 
-And your file is now executable. Launch a render just run the Terminal and execute the code:
-	./aerender /your/file/path/project.aep
+## macOS
+
+Save this wrapper as `~/aerender`. It passes the first argument to the renderer and preserves spaces in the project path.
+
+```bash
+#!/bin/bash
+exec "/Applications/Adobe After Effects CC 2019/aerender" -project "$1"
+```
+
+Make it executable once, then run it with the path to your project.
+
+```bash
+chmod +x ~/aerender
+~/aerender "/path/to/Example.aep"
+```

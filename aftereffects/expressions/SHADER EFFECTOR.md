@@ -1,14 +1,11 @@
 # Shader Effector
 
-Apply to 2D Scale. The expression passes the anchor point’s comp coordinates directly to `sampleImage`, which expects layer coordinates. Use a comp-sized `matte-scale` layer aligned with the comp. Its sampled lightness sets both scale axes. Black gives 0%, white gives 100%.
+Apply to 2D Scale. The expression converts the anchor point to the local coordinates of a separate 2D layer named `matte-scale`. Sampled lightness drives both axes from 0% for black to 100% for white.
 
 ```js
-sampleSize = [1,1];
-target = thisComp.layer("matte-scale"); // Layer to take color values from
-samplePos = thisLayer.toComp(anchorPoint);
-rgb = target.sampleImage(samplePos, sampleSize, true, time);
-hsl = rgbToHsl(rgb);
-s = hsl[2]*100;
-
-[s, s]
+var matte = thisComp.layer("matte-scale");
+var pos = matte.fromComp(thisLayer.toComp(anchorPoint));
+var color = matte.sampleImage(pos, [1, 1], true, time);
+var amount = rgbToHsl(color)[2] * 100;
+[amount, amount];
 ```

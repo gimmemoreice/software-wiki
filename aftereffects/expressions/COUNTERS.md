@@ -16,15 +16,15 @@ Use on Source Text to repeat 1 through 30. Change the divisor to adjust the cycl
 
 ## Universal counter
 
-Formats a Slider Control value with optional decimals, thousands separators and a dollar sign. For an animated count, set distinct start and end values and a positive `dur` in seconds. The supplied defaults read the same slider twice.
+Apply to Source Text and add a Slider Control to the same layer. Set it to the target amount. The count starts at zero at the layer’s in point and reaches the target after two seconds. Adjust `dur`, decimal places, commas and the dollar sign as needed.
 
 ```js
 numDecimals = 2;
 commas = true;
 dollarSign = true;
-beginCount = effect("Slider Control")("Slider");
-endCount = effect("Slider Control")("Slider");
-dur = 0;
+beginCount = 0;
+endCount = effect("Slider Control")("Slider").value;
+dur = 2;
 
 t = time - inPoint;
 s = linear(t, 0, dur, beginCount, endCount).toFixed(numDecimals);

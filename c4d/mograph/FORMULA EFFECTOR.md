@@ -10,18 +10,18 @@ mod(id;2)
 
 ## Every nth clone
 
-Use a positive integer interval. For a fixed interval of four clones, replace every occurrence of `f` in the formula with 4. With 4, IDs 0, 4, 8 and so on receive full strength.
+Selects IDs 0, 4, 8 and so on. Change the divisor 4 to another positive integer to adjust the interval.
 
 ```text
-if( mod(id;f) == 0; 1; 0)
+if( mod(id;4) == 0; 1; 0)
 ```
 
 ## Every nth clone with falloff
 
-For an even interval such as 4, strength tapers from each peak toward the midpoint and rises toward the next peak.
+Strength repeats every four clones as 1, 0.5, 0, 0.5. To change the spacing, replace 4 with the interval and 2 with half that interval.
 
 ```text
-if( mod(id;f) == 0; 1; if( mod(id;f) < (f/2); f/2-mod(id;f) ; mod(id;f/2) )/(f/2) )
+if( mod(id;4) == 0; 1; if( mod(id;4) < (2); 2-mod(id;4) ; mod(id;2) )/(2) )
 ```
 
 ## Random quarter turns

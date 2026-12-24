@@ -1,10 +1,15 @@
 # Random Frame Playback
 
-Seeds the random values once per whole second and requests a sampling rate between 1 and 5 fps. The last line treats the layer’s in and out times as frame numbers. At 24 fps, inputs of 0 and 10 span only 10 frame intervals. For a full source clip starting at zero, choose a time in source seconds instead.
+Apply to Time Remap on footage or a precomp. Each second after the layer’s in point gets one to five evenly spaced selections. Each selection picks a whole source frame, from the first through the last available frame. Adjacent selections can repeat.
 
 ```js
-seed = Math.floor(time);
-seedRandom(seed, true);
-posterizeTime(random(1, 5));
-framesToTime(random(thisLayer.inPoint, thisLayer.outPoint));
+var elapsed = Math.max(0, time - inPoint);
+var second = Math.floor(elapsed);
+seedRandom(second, true);
+var rate = Math.min(5, 1 + Math.floor(random(5)));
+var slot = Math.floor((elapsed - second) * rate);
+seedRandom(10000 + second * 5 + slot, true);
+var dt = thisLayer.source.frameDuration;
+var frames = Math.max(1, Math.round(thisLayer.source.duration / dt));
+Math.min(frames - 1, Math.floor(random(frames))) * dt;
 ```
