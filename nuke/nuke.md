@@ -1,6 +1,10 @@
 # Nuke
 
-## Loop every seven frames
+[Frame expressions](#frame-expressions) · [Python scripts](#python-scripts)
+
+## Frame expressions
+
+### Loop every seven frames
 
 Enter this in a numeric knob’s expression editor. Frames 1–7 return 0–6, then the sequence repeats.
 

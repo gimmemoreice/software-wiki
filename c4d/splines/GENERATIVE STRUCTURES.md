@@ -1,5 +1,7 @@
 # Generative Structures
 
+[Plaited](#plaited) · [Cross-Linked and Woven I](#cross-linked-and-woven-i) · [Knitted](#knitted) · [Woven II](#woven-ii)
+
 Create a Formula spline. Set the upper parameter limit to `tMax` and paste only the right side of each equation into its X, Y or Z field. Increase the sample count for smoother bends. Each formula draws a strand. The finished forms in the reference also use repeated or arranged strands.
 
 ![Reference showing plaited, cross-linked, knitted and woven structures above their individual strands](../images/c4d_formulas.jpg)

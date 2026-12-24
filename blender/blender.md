@@ -1,5 +1,7 @@
 # Blender
 
+[Relative render path](#relative-render-path) · [Batch rendering on Windows](#batch-rendering-on-windows)
+
 ## Relative render path
 
 In Output Properties, use `//` for the folder containing the saved blend file. The four hashes pad the frame number to four digits.

@@ -1,5 +1,7 @@
 # After Effects
 
+[Motion and tracking](#motion-and-tracking) · [Space and scale](#space-and-scale) · [Text and dimensions](#text-and-dimensions) · [Time and audio](#time-and-audio) · [Layer and comp names](#layer-and-comp-names) · [Color and data](#color-and-data) · [Troubleshooting](#troubleshooting)
+
 [Terminal background rendering](Terminal%20BG%20RENDER.md)
 
 ## Expressions
