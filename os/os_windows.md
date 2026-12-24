@@ -28,36 +28,22 @@ Press **Win + R**, enter the following command and press **Enter** to open the c
 shell:startup
 ```
 
-### Select a file in PowerShell
+### Change file timestamps in PowerShell
 
-Replace the example path with your file’s path. Run this once, then use any of the timestamp commands below in the same PowerShell session.
+Replace the file path and timestamps with your own. Run `Get-Item` first to select the file, then run only the timestamp commands you need in the same PowerShell session.
 
 ```powershell
+# Select the file
 $f = Get-Item "C:/Users/<USER>/path/filename.ext"
-```
 
-### Set the creation time
+# Set creation time
+$f.CreationTime = "2025-04-18 11:41:09"
 
-Change the selected file’s **Created** timestamp. Replace the example date and time with your own.
+# Set last modified time
+$f.LastWriteTime = "2025-04-18 14:34:13"
 
-```powershell
-$f.CreationTime    = "2025-04-18 11:41:09"
-```
-
-### Set the last modified time
-
-Change the selected file’s **Modified** timestamp. Replace the example date and time with your own.
-
-```powershell
-$f.LastWriteTime   = "2025-04-18 14:34:13"
-```
-
-### Set the last accessed time
-
-Change the selected file’s **Accessed** timestamp. Replace the example date and time with your own.
-
-```powershell
-$f.LastAccessTime  = "2025-04-18 14:34:13"
+# Set last accessed time
+$f.LastAccessTime = "2025-04-18 14:34:13"
 ```
 
 ## Windows batch files
