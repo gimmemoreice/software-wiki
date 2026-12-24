@@ -102,6 +102,21 @@ cd REPO
 git sparse-checkout set --cone docs scripts
 ```
 
+### Exclude folders before the first checkout
+
+Use this for a fresh clone when you want everything except large folders named `projects`. Replace `OWNER`, `REPO` and `main` with the repository owner, name and default branch.
+
+```powershell
+git clone --filter=blob:none --no-checkout https://github.com/OWNER/REPO.git
+cd REPO
+git sparse-checkout set --no-cone '/*' '!**/projects/'
+git checkout main
+```
+
+On a server that supports partial clones, `--filter=blob:none` downloads commit and directory information first. The `--no-checkout` flag gives you time to set the exclusions before Git requests file contents. The final checkout fetches the files needed for the selected paths.
+
+The pattern `!**/projects/` excludes matching directories at every depth. To skip assets too, add `'!**/assets/'` to the same `set` command before checking out. Future pulls keep the selection, although inspecting excluded files in history can still download their contents.
+
 ### Restore all tracked files
 
 Disable sparse checkout to bring back the full working folder at the current commit.
