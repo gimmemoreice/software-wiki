@@ -48,8 +48,6 @@ $f.LastAccessTime = "2025-04-18 14:34:13"
 
 ## Windows batch files
 
-<a name="project-folder-templates"></a>
-
 Save the chosen `.bat` file in the folder where you keep your projects and double-click it. The script creates a project folder beside itself. Running it again adds missing folders and leaves existing files alone.
 
 ### Solo project
