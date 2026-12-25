@@ -1,10 +1,8 @@
 # Windows
 
-[Command-line snippets](#command-line-snippets) · [Windows batch files](#windows-batch-files)
+For batch scripts that create project folders, see [Project Folder Templates](project_templates/project_folder_templates.md).
 
-## Command-line snippets
-
-### Schedule a shutdown
+## Schedule a shutdown
 
 Run in Command Prompt to shut down in one hour (3,600 seconds). Save your work first because Windows can force applications to close. To cancel a pending shutdown, run `shutdown /a`.
 
@@ -12,7 +10,7 @@ Run in Command Prompt to shut down in one hour (3,600 seconds). Save your work f
 shutdown -s -t 3600
 ```
 
-### End a process by ID
+## End a process by ID
 
 In Command Prompt, replace `pid_number` with the target process ID from Task Manager.
 
@@ -20,7 +18,7 @@ In Command Prompt, replace `pid_number` with the target process ID from Task Man
 taskkill /PID pid_number
 ```
 
-### Open the Startup folder
+## Open the Startup folder
 
 Press **Win + R**, enter the following command and press **Enter** to open the current user’s Startup folder.
 
@@ -28,7 +26,7 @@ Press **Win + R**, enter the following command and press **Enter** to open the c
 shell:startup
 ```
 
-### Change file timestamps in PowerShell
+## Change file timestamps in PowerShell
 
 Replace the file path and timestamps with your own. Run `Get-Item` first to select the file, then run only the timestamp commands you need in the same PowerShell session.
 
@@ -45,19 +43,3 @@ $f.LastWriteTime = "2025-04-18 14:34:13"
 # Set last accessed time
 $f.LastAccessTime = "2025-04-18 14:34:13"
 ```
-
-## Windows batch files
-
-Save the chosen `.bat` file in the folder where you keep your projects and double-click it. The script creates a project folder beside itself. Running it again adds missing folders and leaves existing files alone.
-
-### Solo project
-
-Run [file_structure_solo.bat](project_templates/file_structure_solo.bat) to create `000_newproject_solo`. Keep working files in `work`, previews in `review` and deliverables in `publish`. Duplicate the `SH000` folders under animation and compositing for each shot.
-
-### Studio project
-
-Run [file_structure_studio.bat](project_templates/file_structure_studio.bat) to create `000_newproject_studio`. It separates preproduction, postproduction and final delivery. Use `CLIENT-IN` for incoming assets and rename the `yyyymmdd` folder in `CLIENT-OUT` for each delivery date.
-
-### BRUT project
-
-Run [file_structure_brut.bat](project_templates/file_structure_brut.bat) to create `000_blankproject_brut`. It organizes production documents, storyboards, animatics, design, animation, color, compositing, edit, sound, dailies and masters by department. Rename the `artist_name` and `sh010_shotname` placeholders for your team and shots.
