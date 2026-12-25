@@ -4,16 +4,31 @@
 
 ## Installation
 
-Copy the entire [nuke_tools](nuke_tools/) folder into `~/.nuke/`, keeping [init.py](nuke_tools/init.py), [menu.py](nuke_tools/menu.py) and the [scripts](nuke_tools/scripts/) folder together. Both Read tools require [nuke_sequence_utils.py](nuke_tools/scripts/nuke_sequence_utils.py). Use a Python 3 build of Nuke with PySide2 or PySide6.
+Use a Python 3 build of Nuke with PySide2 or PySide6.
 
-Add these lines to your existing `~/.nuke/init.py`, creating the file if needed. Keep your existing startup code.
+1. Close Nuke. Download and extract the wiki or clone it into a local or shared folder that Nuke can access.
 
-```python
-import nuke
-nuke.pluginAddPath("./nuke_tools")
-```
+   ```sh
+   git clone https://github.com/gimmemoreice/software-wiki.git
+   ```
 
-Restart Nuke and open **Nuke Tools** in the Nodes toolbar. Test on a copy of a comp first. Each command groups its node edits into one undo step.
+2. Open your personal Nuke startup file. Create the folder and file if needed.
+
+   - **Windows** `%USERPROFILE%\.nuke\init.py`
+   - **macOS and Linux** `~/.nuke/init.py`
+
+3. Append these lines to your personal startup file, keeping any existing code. Replace the example path with the absolute path to the [nuke_tools](nuke_tools/) folder inside the wiki. Use forward slashes, including on Windows.
+
+   ```python
+   import nuke
+   nuke.pluginAddPath("/path/to/software-wiki/nuke/nuke_tools")
+   ```
+
+   The folder you point to must contain [init.py](nuke_tools/init.py), [menu.py](nuke_tools/menu.py) and the [scripts](nuke_tools/scripts/) folder. Both Read tools require [nuke_sequence_utils.py](nuke_tools/scripts/nuke_sequence_utils.py).
+
+4. Start Nuke and check that **Nuke Tools** appears on the **Nodes** toolbar with all three commands.
+
+The plugin also changes [Write defaults](#write-defaults) for new nodes. Test on a copy of a comp first. Each command groups its node edits into one undo step.
 
 ## Write defaults
 
