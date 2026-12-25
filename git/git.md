@@ -374,6 +374,15 @@ git restore --source=HEAD --staged --worktree -- README.md
 git pull --ff-only
 ```
 
+**Discard all changes to tracked files**
+
+Run this from the repository root so `.` covers every folder. **This discards all staged and unstaged edits, including newly staged files.** It keeps local commits and normally leaves untracked and ignored files alone. Back up anything you need first.
+
+```bash
+git restore --source=HEAD --staged --worktree -- .
+git pull --ff-only
+```
+
 ### Troubleshoot a rejected push
 
 Fetch first and inspect which commits are unique to each side. A `<` marks local commits and a `>` marks remote commits.
