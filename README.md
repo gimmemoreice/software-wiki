@@ -15,7 +15,7 @@ I update this library as I discover new techniques and develop new tools.
 | [FFmpeg](ffmpeg/ffmpeg.md) | Command-line snippets for video conversion, image sequences, resizing, cropping and GIFs, plus [FFmpeg Batch Files](ffmpeg/ffmpeg_batch_files.md) |
 | [Git Cheat Sheet](git/git.md) | Setup, daily workflows, [sparse checkout](git/git.md#sparse-checkout), branches, history and [troubleshooting rejected pushes](git/git.md#troubleshoot-a-rejected-push) |
 | [Houdini](houdini/index.md) | HScript expressions, VEX wrangles, Python, rendering and TOPs |
-| [Nuke](nuke/nuke.md) | Frame expressions, Python scripts and batch node operations |
+| [Nuke](nuke/nuke.md) | Frame expressions, Python scripts and batch node operations, plus [Nuke Tools](nuke/nuke_tools.md) |
 
 ## System tools
 

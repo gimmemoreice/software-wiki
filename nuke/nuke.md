@@ -1,5 +1,7 @@
 # Nuke
 
+For installation, Write defaults and the three toolbar commands, see [Nuke Tools](nuke_tools.md).
+
 [Frame expressions](#frame-expressions) · [Python scripts](#python-scripts)
 
 ## Frame expressions
