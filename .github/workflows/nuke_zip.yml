@@ -1,0 +1,33 @@
+name: Update Nuke Tools ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'nuke/nuke_tools/**'
+      - '.github/workflows/nuke_zip.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: nuke-tools-zip
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Package the installation folder
+        run: |
+          git archive --format=zip --output=nuke/nuke_tools.zip HEAD:nuke nuke_tools/
+          unzip -t nuke/nuke_tools.zip
+          git add nuke/nuke_tools.zip
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Nuke Tools ZIP'
+          git push origin HEAD:main
