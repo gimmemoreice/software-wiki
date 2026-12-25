@@ -340,6 +340,8 @@ Earlier commits still contain the file. Check tracked paths with `git ls-files`.
 
 ## Troubleshooting
 
+[Local changes blocking a pull](#when-local-changes-block-a-pull) · [Restore vs. hard reset](#restore-and-pull-or-reset-to-the-remote) · [Rejected push](#troubleshoot-a-rejected-push) · [History rewrite](#resync-after-a-history-rewrite)
+
 ### When local changes block a pull
 
 If Git says your local changes “would be overwritten by merge”, it stopped to protect your edits. From the repository root, review both staged and unstaged changes before choosing one option.
