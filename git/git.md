@@ -383,6 +383,20 @@ git restore --source=HEAD --staged --worktree -- .
 git pull --ff-only
 ```
 
+### Restore and pull or reset to the remote?
+
+Use **restore and pull** when unwanted edits block an update and you want to keep your commits. The restore runs first, so those edits are gone even if the pull fails.
+
+Use **fetch and hard reset** only when you want local `main` to point to the same commit as `origin/main`, for example after a confirmed history rewrite. [Check the branch and back up local work](#resync-after-a-history-rewrite) before resetting.
+
+| What happens? | Restore all tracked files, then `git pull --ff-only` | `git fetch origin`, then `git reset --hard origin/main` |
+| --- | --- | --- |
+| Staged and unstaged edits to tracked files | Discarded | Discarded |
+| Local-only commits | Stay on the current branch | Removed from the current branch |
+| Local and remote histories have diverged | Pull stops | Reset moves the branch to the fetched commit |
+| Local branch is ahead of the remote | Stays ahead | Moves back to the fetched commit |
+| Untracked and ignored files | Usually remain. A conflicting untracked file can block the pull. | Usually remain. The reset can overwrite or delete files in the way. |
+
 ### Troubleshoot a rejected push
 
 Fetch first and inspect which commits are unique to each side. A `<` marks local commits and a `>` marks remote commits.
