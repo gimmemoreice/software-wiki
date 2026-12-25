@@ -8,7 +8,7 @@ Wraps time at the last keyframe. Its time must be greater than zero.
 valueAtTime(time % key(numKeys).time);
 ```
 
-## Ping-pong loop (Dan)
+## Ping-pong loop
 
 Plays the keyed span backwards and forwards after the final keyframe.
 
@@ -24,7 +24,7 @@ if (numKeys > 1 && time > key(numKeys).time) {
 } else value;
 ```
 
-## Normal loop (Dan)
+## Normal loop
 
 Repeats the span from the first keyframe to the last. Use on a Mask Path or another keyed property. Change `key(1)` to choose a later starting key.
 
@@ -38,3 +38,5 @@ if (numKeys > 1 && time > key(numKeys).time) {
   valueAtTime(t1 + t);
 } else value;
 ```
+
+**Ping-pong and normal loop expressions adapted from** [Dan Ebberts — MotionScript](https://www.motionscript.com/).

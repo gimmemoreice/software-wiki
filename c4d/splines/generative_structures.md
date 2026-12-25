@@ -6,7 +6,9 @@ Create a Formula spline. Set the upper parameter limit to `tMax` and paste only 
 
 ![Reference showing plaited, cross-linked, knitted and woven structures above their individual strands](../images/c4d_formulas.jpg)
 
-[Open the full-resolution chart](../images/c4d_formulas.jpg) · [Mat Niedoba](https://matniedoba.de)
+[Open the full-resolution chart](../images/c4d_formulas.jpg)
+
+**Reference chart and formulas** by [Mat Niedoba](https://matniedoba.de).
 
 ## Plaited
 

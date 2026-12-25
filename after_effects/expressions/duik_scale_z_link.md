@@ -17,3 +17,5 @@ if (sca != 0) {
 } else result = [0,0,0];
 result;
 ```
+
+**Source** — [Duik](https://rxlaboratorio.org/rx-tool/duik/) by RxLaboratory.

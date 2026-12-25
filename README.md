@@ -24,3 +24,7 @@ I update this library as I discover new techniques and develop new tools.
 | [macOS](os/macos.md) | [Networking and SSH](os/macos.md#networking-and-ssh), [files and folders](os/macos.md#files-and-folders), disks, Finder preferences and system utilities |
 | [Windows](os/windows.md) | Command Prompt and PowerShell snippets, startup shortcuts and [Project Folder Templates](os/project_templates/project_folder_templates.md) |
 | [Regular Expressions](os/regex.md) | Matching text between parentheses or after a colon |
+
+## Credits
+
+This collection includes personal scripts, adapted expressions and resources from other creators. Where known, original authors and sources are credited on the relevant pages. Third-party material remains subject to its original licensing terms.

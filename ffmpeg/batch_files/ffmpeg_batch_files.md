@@ -18,6 +18,8 @@ Drag one or more sequence folders onto [img_seq_to_h264.bat](img_seq_to_h264.bat
 
 **For both GIF and MP4 sequences**, keep one sequence per folder. The scripts read JPEG, PNG, TIFF and EXR files. For ACEScg EXRs, place [ACEScg_to_sRGB.cube](ACEScg_to_sRGB.cube) beside the script. If the first frame is an EXR, the script applies the LUT automatically when present. Without it, the script warns and continues without the color conversion.
 
+The included ACEScg to sRGB LUT was generated using Foundry software.
+
 ## Extract PNG frames from a video
 
 Drag one or more videos onto [video_to_img_seq.bat](video_to_img_seq.bat). Each video gets its own folder beside the source. For example, `shot.mov` produces `shot/shot_0001.png`, `shot/shot_0002.png` and so on.
