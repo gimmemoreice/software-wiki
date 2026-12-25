@@ -60,7 +60,7 @@ for %%F in (
     "06_Color\sh010_shotname"
     "06_Color\sh010_shotname\01_files"
     "06_Color\sh010_shotname\02_review"
-    "06_Color\sh010_shotname\03_sexports"
+    "06_Color\sh010_shotname\03_exports"
 
     "07_Comp"
     "07_Comp\files"
@@ -68,7 +68,7 @@ for %%F in (
     "07_Comp\files\sh010_shotname"
     "07_Comp\exports"
     "07_Comp\exports\MASTER"
-    "07_Comp\exports\sh10_shotname"
+    "07_Comp\exports\sh010_shotname"
 
     "08_Edit"
     "08_Edit\files"

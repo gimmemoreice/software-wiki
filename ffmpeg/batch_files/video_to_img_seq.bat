@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 REM -----------------------------------------
 REM Drag & drop one or multiple video files
 REM Extract PNG image sequence into its own folder
-REM Sequence starts at frame 1001
+REM Sequence starts at frame 1
 REM Requires ffmpeg in PATH
 REM -----------------------------------------
 
