@@ -1,0 +1,25 @@
+name: Check wiki links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Markdown parser and heading slugger
+        run: |
+          python3 -m venv "$RUNNER_TEMP/link-check"
+          "$RUNNER_TEMP/link-check/bin/python" -m pip install markdown-it-py==4.0.0 mdurl==0.1.2 github-slugger==0.0.3
+      - name: Check internal links, titles and reachability
+        run: '"$RUNNER_TEMP/link-check/bin/python" .github/scripts/check_links.py'
