@@ -4,9 +4,7 @@
 
 ## Installation
 
-[**Download Nuke Tools (ZIP)**](https://raw.githubusercontent.com/gimmemoreice/software-wiki/main/nuke/nuke_tools.zip)
-
-Extract the ZIP and copy the entire [nuke_tools](nuke_tools/) folder into `~/.nuke/`, keeping [init.py](nuke_tools/init.py), [menu.py](nuke_tools/menu.py) and the [scripts](nuke_tools/scripts/) folder together. Both Read tools require [nuke_sequence_utils.py](nuke_tools/scripts/nuke_sequence_utils.py). Use a Python 3 build of Nuke with PySide2 or PySide6.
+Copy the entire [nuke_tools](nuke_tools/) folder into `~/.nuke/`, keeping [init.py](nuke_tools/init.py), [menu.py](nuke_tools/menu.py) and the [scripts](nuke_tools/scripts/) folder together. Both Read tools require [nuke_sequence_utils.py](nuke_tools/scripts/nuke_sequence_utils.py). Use a Python 3 build of Nuke with PySide2 or PySide6.
 
 Add these lines to your existing `~/.nuke/init.py`, creating the file if needed. Keep your existing startup code.
 
