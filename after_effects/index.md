@@ -36,7 +36,7 @@
 
 - [Text Line Break](expressions/text_line_break.md)
 - [Scaled Text Width and Height](expressions/scaled_text_width_and_height.md)
-- [`sourceRectAtTime()`](expressions/source_rect_at_time.md)
+- [Source Rect at Time](expressions/source_rect_at_time.md)
 - [Get Current Date](expressions/get_current_date.md)
 - [Markers to Text](expressions/markers_to_text.md)
 - [Words from a List](expressions/words_from_a_list.md)
