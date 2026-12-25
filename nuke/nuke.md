@@ -6,7 +6,7 @@
 
 ### Loop every seven frames
 
-Enter this in a numeric knob’s expression editor. Frames 1–7 return 0–6, then the sequence repeats.
+Enter this in a numeric knob’s expression editor. Frames 1 through 7 return values from 0 to 6, then the sequence repeats.
 
 ```text
 (frame - 1) % 7

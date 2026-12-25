@@ -18,4 +18,6 @@ if (sca != 0) {
 result;
 ```
 
-**Source** — [Duik](https://rxlaboratorio.org/rx-tool/duik/) by RxLaboratory.
+**Source**
+
+[Duik](https://rxlaboratorio.org/rx-tool/duik/) by RxLaboratory.

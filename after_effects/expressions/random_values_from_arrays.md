@@ -14,7 +14,7 @@ options[r];
 
 ## RGBA color
 
-Chooses a four-channel color and converts 0–255 values to the 0–1 range. Keep the random bound equal to the palette size.
+Chooses a four-channel color and converts values from 0 to 255 into the range 0 to 1. Keep the random bound equal to the palette size.
 
 ```js
 options = [

@@ -2,7 +2,7 @@
 
 ## Slider to output range
 
-Maps Slider Control from 0–100 to −100–100. At 50 the output is zero.
+Maps the slider’s input range (0 to 100) to an output range of −100 to 100. At 50 the output is zero.
 
 ```js
 input = effect("Slider Control")("Slider");

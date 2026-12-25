@@ -31,7 +31,9 @@ git config --show-origin --get user.email
 
 Choose one starting point. Replace `OWNER` and `REPO` with the repository owner and name.
 
-**Clone an existing repository** — Git downloads the history and sets up `origin` automatically.
+**Clone an existing repository**
+
+Git downloads the history and sets up `origin` automatically.
 
 ```bash
 git clone https://github.com/OWNER/REPO.git
@@ -52,13 +54,17 @@ git push -u origin main
 
 ### Manage remotes
 
-**Check remote URLs** — List the fetch and push URLs for each remote.
+**Check remote URLs**
+
+List the fetch and push URLs for each remote.
 
 ```bash
 git remote -v
 ```
 
-**Change the remote URL** — If the repository moves, point `origin` at its new address.
+**Change the remote URL**
+
+If the repository moves, point `origin` at its new address.
 
 ```bash
 git remote set-url origin https://github.com/OWNER/NEW-NAME.git
@@ -85,13 +91,17 @@ git diff
 
 **Choose one staging method.** If you edit a file again, stage any additional changes you want to include.
 
-**Stage an entire file** — Replace `README.md` with the path you want to include.
+**Stage an entire file**
+
+Replace `README.md` with the path you want to include.
 
 ```bash
 git add README.md
 ```
 
-**Stage selected edits** — Review changes one at a time and choose which to include.
+**Stage selected edits**
+
+Review changes one at a time and choose which to include.
 
 ```bash
 git add -p
@@ -103,7 +113,9 @@ git add -p
 git diff --staged
 ```
 
-**Commit and push** — Replace the example message with a description of your changes. Push once the commit succeeds.
+**Commit and push**
+
+Replace the example message with a description of your changes. Push once the commit succeeds.
 
 ```bash
 git commit -m "Add installation instructions"
@@ -112,25 +124,33 @@ git push
 
 ### Inspect history and commits
 
-**Recent history** — Show the last 15 commits as a graph with branch and tag names.
+**Recent history**
+
+Show the last 15 commits as a graph with branch and tag names.
 
 ```bash
 git log --oneline --graph --decorate -15
 ```
 
-**Latest commit** — Show the message and changes at `HEAD`.
+**Latest commit**
+
+Show the message and changes at `HEAD`.
 
 ```bash
 git show HEAD
 ```
 
-**File history** — List commits that affected `README.md`.
+**File history**
+
+List commits that affected `README.md`.
 
 ```bash
 git log --oneline -- README.md
 ```
 
-**Commit object** — Inspect the tree reference, parents, author and message at `HEAD`.
+**Commit object**
+
+Inspect the tree reference, parents, author and message at `HEAD`.
 
 ```bash
 git cat-file -p HEAD
@@ -210,25 +230,33 @@ Choose one example. Single quotes keep PowerShell from interpreting the patterns
 | `!**/projects/` | Exclude `projects` folders at any depth |
 | `!**/assets/` | Exclude `assets` folders at any depth |
 
-**One root folder** — Keep nested folders such as `docs/projects`.
+**One root folder**
+
+Keep nested folders such as `docs/projects`.
 
 ```powershell
 git sparse-checkout set --no-cone '/*' '!/projects/'
 ```
 
-**One root file** — Keep everything except `notes.txt` at the root.
+**One root file**
+
+Keep everything except `notes.txt` at the root.
 
 ```powershell
 git sparse-checkout set --no-cone '/*' '!/notes.txt'
 ```
 
-**One folder name at any depth** — Skip `projects` at the root and inside every software folder.
+**One folder name at any depth**
+
+Skip `projects` at the root and inside every software folder.
 
 ```powershell
 git sparse-checkout set --no-cone '/*' '!**/projects/'
 ```
 
-**Multiple folder names** — Include all exclusions in the same command. The rules also cover matching folders added in future pulls.
+**Multiple folder names**
+
+Include all exclusions in the same command. The rules also cover matching folders added in future pulls.
 
 ```powershell
 git sparse-checkout set --no-cone '/*' '!**/projects/' '!**/assets/'
@@ -244,13 +272,17 @@ git sparse-checkout set --cone docs scripts
 
 ### Manage sparse checkout
 
-**Check the active selection** — List the current rules without changing them.
+**Check the active selection**
+
+List the current rules without changing them.
 
 ```powershell
 git sparse-checkout list
 ```
 
-**Restore all tracked files** — Disable sparse checkout to bring back the full working folder at the current commit.
+**Restore all tracked files**
+
+Disable sparse checkout to bring back the full working folder at the current commit.
 
 ```powershell
 git sparse-checkout disable
@@ -260,7 +292,9 @@ git sparse-checkout disable
 
 Choose one example for a fresh clone. Replace `OWNER`, `REPO` and, where applicable, `main`. On servers that support partial clones, `--filter=blob:none` defers downloading file contents until Git needs them. Switching branches or inspecting history may fetch more files later.
 
-**Include selected folders** — Start with root files, then fetch the contents of `docs` and `scripts`.
+**Include selected folders**
+
+Start with root files, then fetch the contents of `docs` and `scripts`.
 
 ```powershell
 git clone --filter=blob:none --sparse https://github.com/OWNER/REPO.git
@@ -268,7 +302,9 @@ cd REPO
 git sparse-checkout set --cone docs scripts
 ```
 
-**Exclude folders before the first checkout** — Use `--no-checkout` to set exclusions before Git populates the working folder. This skips `projects` at every depth. To skip `assets` too, add `'!**/assets/'` to the same `set` command. Future pulls keep the selection.
+**Exclude folders before the first checkout**
+
+Use `--no-checkout` to set exclusions before Git populates the working folder. This skips `projects` at every depth. To skip `assets` too, add `'!**/assets/'` to the same `set` command. Future pulls keep the selection.
 
 ```powershell
 git clone --filter=blob:none --no-checkout https://github.com/OWNER/REPO.git

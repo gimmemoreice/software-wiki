@@ -39,4 +39,4 @@ if (numKeys > 1 && time > key(numKeys).time) {
 } else value;
 ```
 
-**Ping-pong and normal loop expressions adapted from** [Dan Ebberts — MotionScript](https://www.motionscript.com/).
+**Ping-pong and normal loop expressions adapted from** [Dan Ebberts (MotionScript)](https://www.motionscript.com/).

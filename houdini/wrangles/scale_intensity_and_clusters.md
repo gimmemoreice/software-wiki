@@ -12,7 +12,7 @@ if(rand(@ptnum + chi('seed')) < chf('threshold')) {
 
 ## Grow intensity
 
-Sets each point’s scale to 1. The new intensity is the `intensity` channel value plus a per-point random offset from 0 to 0.5, clamped to the range 0–1.
+Sets each point’s scale to 1. The new intensity is the `intensity` channel value plus a per-point random offset from 0 to 0.5, clamped to the range 0 to 1.
 
 ```c
 @pscale = 1;

@@ -11,7 +11,9 @@ filepattern1 (File Pattern)
         File = Upstream Output Files
 ```
 
-1. **File Pattern** — Set **Pattern** to `D:/*.rat` and enable **Recursive** to include subfolders. To limit the search to a cache folder, replace `D:/` with its path and keep `*.rat`. Cook this node alone and inspect the matched paths.
-2. **File Remove** — Set **File** to **Upstream Output Files**. Cook this node only when every matched file is safe to delete.
+1. **File Pattern**<br>Set **Pattern** to `D:/*.rat` and enable **Recursive** to include subfolders. To limit the search to a cache folder, replace `D:/` with its path and keep `*.rat`. Cook this node alone and inspect the matched paths.
+2. **File Remove**<br>Set **File** to **Upstream Output Files**. Cook this node only when every matched file is safe to delete.
 
-> **Warning** — With **Recursive** enabled, `D:/*.rat` searches the entire D drive. Cooking **File Remove** deletes every match.
+> **Warning**
+>
+> With **Recursive** enabled, `D:/*.rat` searches the entire D drive. Cooking **File Remove** deletes every match.
