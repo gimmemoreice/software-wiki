@@ -340,6 +340,40 @@ Earlier commits still contain the file. Check tracked paths with `git ls-files`.
 
 ## Troubleshooting
 
+### When local changes block a pull
+
+If Git says your local changes “would be overwritten by merge”, it stopped to protect your edits. From the repository root, review both staged and unstaged changes before choosing one option.
+
+```bash
+git status
+git diff
+git diff --staged
+```
+
+**Keep your changes**
+
+Save your edits, including untracked files, in a stash. Once Git confirms it saved the stash, pull the updates.
+
+```bash
+git stash push -u -m "Local changes before pull"
+git pull --ff-only
+```
+
+After a successful pull, reapply your edits. If files changed or moved upstream, resolve any conflicts and check the result with `git status`. The stash stays available until you remove it with `git stash drop`.
+
+```bash
+git stash apply
+```
+
+**Discard changes to specific files**
+
+Replace `README.md` with the tracked paths Git listed, separated by spaces. Quote paths containing spaces. **This permanently discards staged and unstaged edits to those files.** Other files keep their local edits.
+
+```bash
+git restore --source=HEAD --staged --worktree -- README.md
+git pull --ff-only
+```
+
 ### Troubleshoot a rejected push
 
 Fetch first and inspect which commits are unique to each side. A `<` marks local commits and a `>` marks remote commits.
