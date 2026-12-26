@@ -2,13 +2,7 @@
 
 [3D and procedural](#3d-and-procedural) · [Animation and motion capture](#animation-and-motion-capture) · [Image editing, compositing and VFX](#image-editing-compositing-and-vfx) · [Motion design](#motion-design) · [Rendering and lighting](#rendering-and-lighting) · [Pipeline and automation](#pipeline-and-automation) · [Utilities](#utilities)
 
-**Status**
-
-- 🔵 **To try** means I’ve saved the tool for later.
-- 🟡 **Testing** means I’m trying it on a project.
-- 🟢 **In use** means I currently use the tool.
-- 🟣 **Recommended** means I’ve tried it and would use it again.
-- ⚪ **Archived** means I’ve stopped following it.
+🔵 To try · 🟡 Testing · 🟢 In use · 🟣 Recommended · ⚪ Archived
 
 ## 3D and procedural
 
@@ -18,6 +12,7 @@
 | 🔵 | [Comfy Tatami](https://comfy.org/comfy-tatami) | Generate PBR material maps from a texture image in ComfyUI. |
 | 🔵 | [Google GNM](https://github.com/google/GNM) | Build and animate parametric 3D human heads with GNM Head. |
 | 🟡 | [Polydex](https://www.poliigon.com/polydex) | Search local 3D assets from different libraries and import them into a scene. |
+| 🔵 | [RealityScan Mobile](https://www.realityscan.com/mobile) | Turn photos taken on your phone into textured 3D models using photogrammetry. |
 
 ## Animation and motion capture
 
