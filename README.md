@@ -24,3 +24,7 @@ This library is continuously being updated.
 | [macOS](os/macos.md) | [Networking and SSH](os/macos.md#networking-and-ssh), [files and folders](os/macos.md#files-and-folders), disks, Finder preferences and system utilities |
 | [Windows](os/windows.md) | Command Prompt and PowerShell snippets, startup shortcuts and [Project Folder Templates](os/project_templates/project_folder_templates.md) |
 | [Regular Expressions](os/regex.md) | Matching text between parentheses or after a colon |
+
+## Tool watchlist
+
+The [Tool Watchlist](tool_watchlist/tool_watchlist.md) tracks new motion design and VFX tools by category, pricing, status and date added.
