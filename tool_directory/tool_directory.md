@@ -1,6 +1,6 @@
 # Tool Directory
 
-[3D and procedural](#3d-and-procedural) · [Animation and motion capture](#animation-and-motion-capture) · [Image editing, compositing and VFX](#image-editing-compositing-and-vfx) · [Motion design](#motion-design) · [Rendering and lighting](#rendering-and-lighting) · [Pipeline and automation](#pipeline-and-automation) · [Utilities](#utilities)
+[3D and procedural](#3d-and-procedural) · [Animation and motion capture](#animation-and-motion-capture) · [Image editing, compositing and VFX](#image-editing-compositing-and-vfx) · [Motion design](#motion-design) · [Rendering and lighting](#rendering-and-lighting) · [Utilities](#utilities)
 
 🔵 To try · 🟡 Testing · 🟢 In use · 🟣 Recommended · ⚪ Archived
 
@@ -41,11 +41,6 @@
 | Status | Tool | Description |
 | :---: | --- | --- |
 | 🟡 | [Pocket HDRI](https://pocket-hdri.com/) | Capture a 360° lighting environment on a phone and export a 32-bit EXR for lighting 3D scenes. |
-
-## Pipeline and automation
-
-| Status | Tool | Description |
-| :---: | --- | --- |
 
 ## Utilities
 
