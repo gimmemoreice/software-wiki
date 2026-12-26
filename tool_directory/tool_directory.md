@@ -1,6 +1,6 @@
 # Tool Directory
 
-[AI and machine learning](#ai-and-machine-learning) · [3D and procedural](#3d-and-procedural) · [Compositing and VFX](#compositing-and-vfx) · [Motion design](#motion-design) · [Rendering](#rendering) · [Pipeline and automation](#pipeline-and-automation) · [Utilities](#utilities)
+[AI and machine learning](#ai-and-machine-learning) · [3D and procedural](#3d-and-procedural) · [Image editing, compositing and VFX](#image-editing-compositing-and-vfx) · [Motion design](#motion-design) · [Rendering](#rendering) · [Pipeline and automation](#pipeline-and-automation) · [Utilities](#utilities)
 
 I track tools I use or want to try for motion design, VFX and everyday work.
 
@@ -16,17 +16,27 @@ I track tools I use or want to try for motion design, VFX and everyday work.
 
 | Tool | Description | Status |
 | --- | --- | --- |
+| [ArtCraft](https://getartcraft.com/) | Create and edit images and videos with open-source creative tools and AI models. | To try |
+| [Depth Pro 2](https://apple-aiml-research.github.io/ml-depth-pro-2/) | Estimate depth in meters from a single image or generate consistent depth maps across video frames. | To try |
 
 ## 3D and procedural
 
 | Tool | Description | Status |
 | --- | --- | --- |
-| [ArcBrush](https://arcbrush.com/) | Node-based image editor for creating procedural textures, building PBR materials and editing EXR passes. | In use |
+| [4DAnyone](https://4danyone.github.io/) | Reconstruct a moving 3D person from a single-camera video. | To try |
+| [Comfy Tatami](https://comfy.org/comfy-tatami) | Generate PBR material maps from a texture image in ComfyUI. | To try |
+| [Google GNM](https://github.com/google/GNM) | Build and animate parametric 3D human heads with GNM Head. | To try |
+| [Polydex](https://www.poliigon.com/polydex) | Search local 3D assets from different libraries and import them into a scene. | In use |
+| [toyxyz RGBMocap](https://github.com/toyxyz/toyxyz_RGBMocap) | Capture body motion from video, retarget it to a character and export FBX or VMD files on Windows. | To try |
 
-## Compositing and VFX
+## Image editing, compositing and VFX
 
 | Tool | Description | Status |
 | --- | --- | --- |
+| [ArcBrush](https://arcbrush.com/) | Retouch images, adjust color and composite EXR passes in a non-destructive node graph. | In use |
+| [CorridorKey](https://corridorkey.com/) | Key green or blue screens while preserving fine hair, motion blur and transparent details. | To try |
+| [LensRemover](https://huggingface.co/JanKanta/ltx-2.3-22b-ic-lora-lens_remover) | Remove lens flares, glare and lens dirt from footage with an LTX 2.3 video LoRA. | In use |
+| [LTX HDR](https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-SDR-To-HDR) | Convert SDR footage to HDR with the LTX 2.5 SDR-to-HDR LoRA. | To try |
 
 ## Motion design
 
@@ -37,6 +47,7 @@ I track tools I use or want to try for motion design, VFX and everyday work.
 
 | Tool | Description | Status |
 | --- | --- | --- |
+| [Pocket HDRI](https://pocket-hdri.com/) | Capture a 360° lighting environment on a phone and export a 32-bit EXR for lighting 3D scenes. | In use |
 
 ## Pipeline and automation
 
