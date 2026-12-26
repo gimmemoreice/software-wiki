@@ -25,6 +25,6 @@ This library is continuously being updated.
 | [Windows](os/windows.md) | Command Prompt and PowerShell snippets, startup shortcuts and [Project Folder Templates](os/project_templates/project_folder_templates.md) |
 | [Regular Expressions](os/regex.md) | Matching text between parentheses or after a colon |
 
-## Tool watchlist
+## Tool Directory
 
-The [Tool Watchlist](tool_watchlist/tool_watchlist.md) tracks new motion design and VFX tools by category, pricing, status and date added.
+The [Tool Directory](tool_directory/tool_directory.md) groups tools I use or want to try by category and shows their current status.
