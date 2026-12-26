@@ -12,7 +12,7 @@
 | 🔵 | [Comfy Tatami](https://comfy.org/comfy-tatami) | Generate PBR material maps from a texture image in ComfyUI. |
 | 🔵 | [Google GNM](https://github.com/google/GNM) | Build and animate parametric 3D human heads with GNM Head. |
 | 🟡 | [Polydex](https://www.poliigon.com/polydex) | Search local 3D assets from different libraries and import them into a scene. |
-| 🔵 | [RealityScan Mobile](https://www.realityscan.com/mobile) | Turn photos taken on your phone into textured 3D models using photogrammetry. |
+| 🟢 | [RealityScan Mobile](https://www.realityscan.com/mobile) | Turn photos taken on your phone into textured 3D models using photogrammetry. |
 
 ## Animation and motion capture
 
@@ -24,7 +24,7 @@
 
 | Status | Tool | Description |
 | :---: | --- | --- |
-| 🟢 | [ArcBrush](https://arcbrush.com/) | Retouch images, adjust color and composite EXR passes in a non-destructive node graph. |
+| 🟣 | [ArcBrush](https://arcbrush.com/) | Retouch images, adjust color and composite EXR passes in a non-destructive node graph. |
 | 🟣 | [CorridorKey](https://corridorkey.com/) | Key green or blue screens while preserving fine hair, motion blur and transparent details. |
 | 🔵 | [Depth Pro 2](https://apple-aiml-research.github.io/ml-depth-pro-2/) | Estimate depth in meters from a single image or generate consistent depth maps across video frames. |
 | 🟢 | [LensRemover](https://huggingface.co/JanKanta/ltx-2.3-22b-ic-lora-lens_remover) | Remove lens flares, glare and lens dirt from footage with an LTX 2.3 video LoRA. |
