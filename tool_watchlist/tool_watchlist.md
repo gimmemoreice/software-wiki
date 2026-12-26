@@ -20,6 +20,7 @@ I track new tools for motion design and VFX here. The newest entries come first 
 
 | Tool | Description | Pricing | Status | Date added |
 | --- | --- | --- | --- | --- |
+| [ArcBrush](https://arcbrush.com/) | Node-based image editor for creating procedural textures, building PBR materials and editing EXR passes. | Free for personal use, $49 one-time for Pro | To try | 2026-12-26 |
 
 ## Compositing and VFX
 
