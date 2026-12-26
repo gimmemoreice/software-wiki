@@ -29,6 +29,7 @@
 | 🔵 | [Depth Pro 2](https://apple-aiml-research.github.io/ml-depth-pro-2/) | Estimate depth in meters from a single image or generate consistent depth maps across video frames. |
 | 🟢 | [LensRemover](https://huggingface.co/JanKanta/ltx-2.3-22b-ic-lora-lens_remover) | Remove lens flares, glare and lens dirt from footage with an LTX 2.3 video LoRA. |
 | 🔵 | [LTX HDR](https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-SDR-To-HDR) | Convert SDR footage to HDR with the LTX 2.5 SDR-to-HDR LoRA. |
+| 🔵 | [spektrafilm OFX](https://spektrafilm.114c.de/) | Simulate film exposure, negative development, printing and scanning in DaVinci Resolve with a spectral film model. |
 
 ## Motion design
 
