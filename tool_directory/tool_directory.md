@@ -46,4 +46,7 @@
 
 | Status | Tool | Description |
 | :---: | --- | --- |
+| 🟣 | [cineSync Play](https://www.cinesync.online/) | Review local footage and compare shot versions side by side or with a wipe. |
+| 🟣 | [DJV](https://grizzlypeak3d.com/djv-free-exr-viewer/) | Play image sequences, inspect EXR metadata and annotate individual frames. |
 | 🟣 | [Obsidian](https://obsidian.md/) | Organize local Markdown notes and connect related ideas with links and backlinks. |
+| 🟣 | [PureRef](https://www.pureref.com/) | Collect and arrange reference images on a floating canvas while you work. |
