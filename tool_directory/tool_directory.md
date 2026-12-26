@@ -1,6 +1,6 @@
 # Tool Directory
 
-[3D and procedural](#3d-and-procedural) · [Animation and motion capture](#animation-and-motion-capture) · [Image editing, compositing and VFX](#image-editing-compositing-and-vfx) · [Motion design](#motion-design) · [Rendering and lighting](#rendering-and-lighting) · [Utilities](#utilities)
+[3D and procedural](#3d-and-procedural) · [Animation and motion capture](#animation-and-motion-capture) · [Image editing, compositing and VFX](#image-editing-compositing-and-vfx) · [Color grading and finishing](#color-grading-and-finishing) · [Motion design](#motion-design) · [Rendering and lighting](#rendering-and-lighting) · [Utilities](#utilities)
 
 🔵 To try · 🟡 Testing · 🟢 In use · 🟣 Recommended · ⚪ Archived
 
@@ -28,6 +28,11 @@
 | 🟣 | [CorridorKey](https://corridorkey.com/) | Key green or blue screens while preserving fine hair, motion blur and transparent details. |
 | 🔵 | [Depth Pro 2](https://apple-aiml-research.github.io/ml-depth-pro-2/) | Estimate depth in meters from a single image or generate consistent depth maps across video frames. |
 | 🟢 | [LensRemover](https://huggingface.co/JanKanta/ltx-2.3-22b-ic-lora-lens_remover) | Remove lens flares, glare and lens dirt from footage with an LTX 2.3 video LoRA. |
+
+## Color grading and finishing
+
+| Status | Tool | Description |
+| :---: | --- | --- |
 | 🔵 | [LTX HDR](https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-SDR-To-HDR) | Convert SDR footage to HDR with the LTX 2.5 SDR-to-HDR LoRA. |
 | 🔵 | [spektrafilm OFX](https://spektrafilm.114c.de/) | Simulate film exposure, negative development, printing and scanning in DaVinci Resolve with a spectral film model. |
 
