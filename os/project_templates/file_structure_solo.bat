@@ -12,6 +12,7 @@ for %%F in (
     "00_source\graphics"
     "00_source\images"
     "00_source\reference"
+
     "01_work"
     "01_work\houdini"
     "01_work\houdini\flipbook"
@@ -19,7 +20,9 @@ for %%F in (
     "01_work\houdini\render"
     "01_work\houdini\tex"
     "01_work\resolve"
+
     "02_review"
+
     "03_publish"
 ) do (
     if not exist "%BASE%\%%~F\" (
