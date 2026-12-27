@@ -4,32 +4,7 @@ Save the chosen `.bat` file in the folder where you keep your projects and doubl
 
 ## Solo project
 
-Run [file_structure_solo.bat](file_structure_solo.bat) to create `000_newproject_solo`. Link your software directly to the files in `00_source` so the same assets can be used across applications.
-
-```text
-000_newproject_solo/
-├── 00_source/
-│   ├── audio/
-│   ├── docs/
-│   ├── footage/
-│   ├── graphics/
-│   ├── images/
-│   └── reference/
-├── 01_work/
-│   ├── houdini/
-│   │   ├── flipbook/
-│   │   ├── geo/
-│   │   ├── render/
-│   │   └── tex/
-│   └── resolve/
-├── 02_review/
-└── 03_publish/
-```
-
-- Save master scenes in `01_work/houdini`. Use `$HIP/flipbook` for viewport previews, `$HIP/geo` for geometry caches, `$HIP/render` for renders and `$HIP/tex` for textures. Create shot and version folders under `render` as needed.
-- Keep Resolve project exports in `01_work/resolve`. Add other software folders under `01_work` as needed.
-- Save versioned files shared for feedback directly in `02_review`.
-- Keep approved masters and deliverables in `03_publish`.
+Run [file_structure_solo.bat](file_structure_solo.bat) to create `000_newproject_solo`. Keep source assets in `00_source`, Houdini and Resolve projects in `01_work`, review versions in `02_review` and approved deliverables in `03_publish`.
 
 ## Post-production project
 
