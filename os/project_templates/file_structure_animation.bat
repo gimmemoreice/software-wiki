@@ -1,14 +1,14 @@
 @echo off
 REM ------------------------------------------------------------
 REM Folder Structure Setup Script
-REM Creates a set of folders under "00_blankproject" relative to the .bat’s own location
+REM Creates a set of folders under "00_blankproject_animation" relative to the .bat’s own location
 REM ------------------------------------------------------------
 
 REM 1. Jump to the script’s directory
 cd /d "%~dp0"
 
 REM 2. Define the base folder
-set "BASE=000_blankproject"
+set "BASE=000_blankproject_animation"
 
 REM 3. Create the base folder if it doesn't exist
 if not exist "%BASE%" (
