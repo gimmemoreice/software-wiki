@@ -8,7 +8,7 @@ REM 1. Jump to the script’s directory
 cd /d "%~dp0"
 
 REM 2. Set base project folder
-set "BASE=000_newproject_studio"
+set "BASE=000_newproject_post"
 
 REM 3. Loop through each folder name (no funky backslashes in the set)
 for %%F in (
