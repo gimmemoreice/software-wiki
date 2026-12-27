@@ -12,4 +12,4 @@ Run [file_structure_studio.bat](file_structure_studio.bat) to create `000_newpro
 
 ## BRUT project
 
-Run [file_structure_brut.bat](file_structure_brut.bat) to create `000_blankproject_brut`. It organizes production documents, storyboards, animatics, design, animation, color, compositing, edit, sound, dailies and masters by department. Rename the `artist_name` and `sh010_shotname` placeholders for your team and shots.
+Run [file_structure_brut.bat](file_structure_animation.bat) to create `000_blankproject_animation`. It organizes production documents, storyboards, animatics, design, animation, color, compositing, edit, sound, dailies and masters by department. Rename the `artist_name` and `sh010_shotname` placeholders for your team and shots.
