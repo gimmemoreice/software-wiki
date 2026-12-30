@@ -35,7 +35,3 @@ Drag one or more videos onto [video_transcode.bat](video_transcode.bat) and choo
 | 3 | Up to 720 pixels high | `shot_h264_720p.mp4` |
 
 The resize options preserve the aspect ratio and leave smaller videos at their original height.
-
-## Create a high-quality H.264 MOV
-
-Drag one or more videos onto [video_to_mov.bat](video_to_mov.bat). It encodes the video at CRF 12 and copies any audio without re-encoding it. For example, `shot.mp4` produces `shot_h264_hq.mov` beside the source. The audio codec must be compatible with MOV.
