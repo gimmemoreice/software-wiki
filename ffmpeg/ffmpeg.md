@@ -1,6 +1,6 @@
 # FFmpeg
 
-For drag-and-drop tools on Windows, see [FFmpeg Batch Files](ffmpeg_batch_files.md).
+For batch conversions, see [FFmpeg Batch Files](ffmpeg_batch_files.md) for Windows or [FFmpeg Linux Scripts](ffmpeg_linux_scripts.md) for Linux.
 
 ## Convert an image sequence to video
 

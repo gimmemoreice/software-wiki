@@ -1,5 +1,7 @@
 # FFmpeg Batch Files
 
+On Linux, see [FFmpeg Linux Scripts](ffmpeg_linux_scripts.md).
+
 ## Requirements and usage
 
 Download the linked `.bat` file and add FFmpeg’s `bin` folder to your Windows `PATH` so the scripts can find `ffmpeg` and `ffprobe`. Drag files or folders onto the script in File Explorer.

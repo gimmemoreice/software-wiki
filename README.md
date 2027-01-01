@@ -12,7 +12,7 @@ This library is continuously being updated.
 | [Blender](blender/blender.md) | Render paths and batch rendering on Windows |
 | [Cinema 4D](c4d/index.md) | Numeric fields, MoGraph formulas, generative splines and Python tags |
 | [DaVinci Resolve (Fusion)](davinci_resolve/davinci_resolve.md) | [MediaIn to Loader script](davinci_resolve/davinci_resolve.md#convert-mediain-nodes-to-loaders), Cinema 4D motion vectors and posterized time |
-| [FFmpeg](ffmpeg/ffmpeg.md) | Command-line snippets for image sequences, video conversion, GIFs, resizing and cropping, plus [FFmpeg Batch Files](ffmpeg/ffmpeg_batch_files.md) |
+| [FFmpeg](ffmpeg/ffmpeg.md) | Command-line snippets for image sequences, video conversion, GIFs, resizing and cropping, plus [FFmpeg Batch Files](ffmpeg/ffmpeg_batch_files.md) for Windows and [FFmpeg Linux Scripts](ffmpeg/ffmpeg_linux_scripts.md) |
 | [Git Cheat Sheet](git/git.md) | Setup, daily workflows, [sparse checkout](git/git.md#sparse-checkout), branches, history and [troubleshooting rejected pushes](git/git.md#troubleshoot-a-rejected-push) |
 | [Houdini](houdini/index.md) | [Startup scripts](houdini/index.md#startup-scripts), HScript expressions, VEX wrangles, Python, rendering, TOPs and the [Book Rig project](houdini/index.md#projects) |
 | [Nuke](nuke/nuke.md) | Frame expressions, Python scripts and batch node operations, plus [Nuke Tools](nuke/nuke_tools.md) |
