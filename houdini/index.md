@@ -1,6 +1,10 @@
 # Houdini
 
-[Expressions](#expressions) · [Wrangles](#wrangles) · [Python](#python) · [Startup scripts](#startup-scripts) · [Render](#render) · [TOPs](#tops) · [Projects](#projects)
+[Startup scripts](#startup-scripts) · [Expressions](#expressions) · [Wrangles](#wrangles) · [Python](#python) · [Render](#render) · [TOPs](#tops) · [Projects](#projects)
+
+## Startup scripts
+
+- [Startup Scripts](startup_scripts/startup_scripts.md)
 
 ## Expressions
 
@@ -24,10 +28,6 @@
 ## Python
 
 - [Translate Selected Nodes](python/translate_selected_nodes.md)
-
-## Startup scripts
-
-- [Startup Scripts](startup_scripts/startup_scripts.md)
 
 ## Render
 
