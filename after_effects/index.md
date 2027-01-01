@@ -1,8 +1,6 @@
 # After Effects
 
-[Motion and tracking](#motion-and-tracking) · [Space and scale](#space-and-scale) · [Text and dimensions](#text-and-dimensions) · [Time and audio](#time-and-audio) · [Layer and comp names](#layer-and-comp-names) · [Color and data](#color-and-data) · [Troubleshooting](#troubleshooting) · [Projects](#projects) · [External resources](#external-resources)
-
-[Background Rendering](background_rendering.md)
+[Motion and tracking](#motion-and-tracking) · [Space and scale](#space-and-scale) · [Text and dimensions](#text-and-dimensions) · [Time and audio](#time-and-audio) · [Layer and comp names](#layer-and-comp-names) · [Color and data](#color-and-data) · [Background Rendering](background_rendering.md) · [Troubleshooting](#troubleshooting) · [Projects](#projects) · [External resources](#external-resources)
 
 ## Expressions
 

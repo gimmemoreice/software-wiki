@@ -10,6 +10,30 @@ Run in a terminal to encode numbered JPEGs starting at frame 1001 as a silent 24
 ffmpeg -framerate 24 -start_number 1001 -i "myImageSeq_v000.%04d.jpg" -c:v libx264 -pix_fmt yuv420p "myImageSeq-v000.mp4"
 ```
 
+## Transcode MOV to MP4
+
+Encode H.264 video at a target of 20 Mb/s and any audio as 128 kb/s AAC.
+
+```bash
+ffmpeg -i "original.mov" -c:v libx264 -b:v 20000k -c:a aac -b:a 128k "converted.mp4"
+```
+
+## Convert MOV files recursively on Windows
+
+Run as a batch file from the parent folder. Each MP4 goes beside its source. The `-n` flag prevents overwriting an existing output.
+
+```bat
+for /R %%f IN (*.mov) DO ffmpeg -n -i "%%f" -c:v libx264 -b:v 20000k -c:a aac -b:a 128k "%%~dpnf.mp4"
+```
+
+## Convert a video to GIF
+
+Resample to 12 fps at the original playback speed, then resize to 720 pixels high. GIF timing rounds to hundredths of a second.
+
+```bash
+ffmpeg -i "original.mp4" -vf "fps=12,scale=-1:720" "720p12fps.gif"
+```
+
 ## Resize video
 
 Choose the output resolution. Both commands scale the video to fit, preserve its aspect ratio and add black bars where needed to fill the frame. They assume square pixels.
@@ -26,22 +50,6 @@ ffmpeg -i "original.mp4" -vf "scale=1920:1080:force_original_aspect_ratio=decrea
 ffmpeg -i "original.mp4" -vf "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2" "converted720p.mp4"
 ```
 
-## Transcode MOV to MP4
-
-Encode H.264 video at a target of 20 Mb/s and any audio as 128 kb/s AAC.
-
-```bash
-ffmpeg -i "original.mov" -c:v libx264 -b:v 20000k -c:a aac -b:a 128k "converted.mp4"
-```
-
-## Convert a video to GIF
-
-Resample to 12 fps at the original playback speed, then resize to 720 pixels high. GIF timing rounds to hundredths of a second.
-
-```bash
-ffmpeg -i "original.mp4" -vf "fps=12,scale=-1:720" "720p12fps.gif"
-```
-
 ## Apply a centered square crop
 
 Use the shorter side, rounded down to an even number of pixels.
@@ -56,12 +64,4 @@ Fit the largest centered 4:3 rectangle with even dimensions inside a square-pixe
 
 ```bash
 ffmpeg -i "original.mp4" -vf "crop='8*floor(min(iw/8,ih/6))':ow*3/4" "four-three.mp4"
-```
-
-## Convert MOV files recursively on Windows
-
-Run as a batch file from the parent folder. Each MP4 goes beside its source. The `-n` flag prevents overwriting an existing output.
-
-```bat
-for /R %%f IN (*.mov) DO ffmpeg -n -i "%%f" -c:v libx264 -b:v 20000k -c:a aac -b:a 128k "%%~dpnf.mp4"
 ```
