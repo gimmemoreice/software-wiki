@@ -24,7 +24,6 @@ Choose the folder that matches the Python version. Replace `python3.xxlibs` with
 | --- | --- | --- |
 | 21.0 | 3.11 | `python3.11libs` |
 | 22.0 | 3.13 | `python3.13libs` |
-| 22.0 (alternative build) | 3.11 | `python3.11libs` |
 
 For example, a Houdini 21.0 installation on Windows would look like this.
 
