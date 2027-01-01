@@ -1,12 +1,12 @@
 # Nuke shortcuts on Ubuntu
 
-[Nuke](../nuke.md) · [Create the shortcuts](#create-the-shortcuts) · [Script files and icons](#script-files-and-icons) · [Check the dock icon](#check-the-dock-icon)
+[Nuke](../nuke.md) · [Create the shortcuts](#create-the-shortcuts) · [Updating Nuke](#updating-nuke) · [Script files and icons](#script-files-and-icons) · [Check the dock icon](#check-the-dock-icon)
 
 Use [nuke-shortcuts.py](nuke-shortcuts.py) to add separate menu entries for **Nuke**, **NukeX** and **Nuke Studio**. The same script sets up double-clicking and file icons for `.nk`, `.nknc` and `.nkind` in Ubuntu Files. If you already installed the shortcuts, download the latest script and run it again.
 
 ## Create the shortcuts
 
-The script expects `~/Applications/Nuke17.1v3/Nuke17.1`. For a different build or installation folder, edit `VERSION` or `ROOT` near the top of the script first.
+The installer selects the newest Nuke build it finds and shows its version and folder when it finishes.
 
 1. Close all Nuke windows and [download nuke-shortcuts.py](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/nuke/linux/nuke-shortcuts.py).
 2. In Ubuntu Files, right-click the script, open **Properties** and enable **Executable as Program**.
@@ -21,6 +21,26 @@ python3 ~/Downloads/nuke-shortcuts.py
 
 The script looks for each product's icon in the Nuke installation. It writes the launchers to `~/.local/share/applications/` by default and backs up any launcher it replaces under `~/.local/share/nuke-shortcut-backups/`. It leaves the Nuke installation and your scripts unchanged.
 
+## Updating Nuke
+
+After installing a new build, close Nuke and run the same script again. **No edits or new download are needed.** Detection runs during setup. The shortcuts keep using the selected build until you run setup again.
+
+The script checks `~/Applications`, `/usr/local`, `/opt`, `~/.local/opt` and your home folder, including their `Foundry`, `TheFoundry` and `Nuke` subfolders. It checks for a matching executable, such as `Nuke17.1` inside `Nuke17.1v3`. It compares versions numerically, so `17.1v10` wins over `17.1v9`. For the same build in multiple locations, `~/Applications` takes priority.
+
+List the builds detected on this machine, newest first, without changing anything.
+
+```bash
+python3 ~/Downloads/nuke-shortcuts.py --list
+```
+
+To choose an older build or one outside the search locations, pass its installation folder. Use the folder name supplied by Foundry.
+
+```bash
+python3 ~/Downloads/nuke-shortcuts.py "$HOME/Applications/Nuke17.1v3"
+```
+
+The installer updates the three menu shortcuts and all three file associations together. It reuses recognised launcher filenames to keep dock pins working. A filename may still contain the original build number. Check the application menu or the launcher's `Exec=` line for the active build.
+
 ## Script files and icons
 
 Reopen Files and double-click a trusted script. Existing and new scripts use the standard Nuke icon, including files with uppercase extensions.
@@ -33,13 +53,13 @@ Reopen Files and double-click a trusted script. Existing and new scripts use the
 
 Each edition needs its own valid licence or activation. The Non-commercial and Indie handlers stay out of application search. The installer sets these defaults for your account each time it runs.
 
-**If a file still shows a generic icon**, press **Ctrl+R** in Files. If the installer couldn't find the Nuke icon, locate a PNG or SVG under `plugins/icons/`, set `FILE_ICON` near the top of the script and run it again. For example, if this file exists, use the following line.
+**If a file still shows a generic icon**, press **Ctrl+R** in Files. If the installer couldn’t find the Nuke icon, rerun it with the path to an existing PNG or SVG. Adjust this example to match the icon on disk.
 
-```python
-FILE_ICON = ROOT / "plugins/icons/NukeApp48.png"
+```bash
+python3 ~/Downloads/nuke-shortcuts.py --icon "$HOME/Applications/Nuke17.1v3/plugins/icons/NukeApp48.png"
 ```
 
-**If the wrong application opens**, check a real script with the following command, replacing the example path. For a `.nknc` file, look for `application/x-nuke-noncommercial` and `foundry-nuke-script`. The second command should list `NukeNC17.1v3.desktop` as the default for this build.
+**If the wrong application opens**, check a real script with the following command, replacing the example path. For a `.nknc` file, look for `application/x-nuke-noncommercial` and `foundry-nuke-script`. The second command should list `NukeNC-current.desktop` or a reused launcher such as `NukeNC17.1v3.desktop`.
 
 ```bash
 gio info -a standard::content-type,standard::icon "shot 01.nknc"
@@ -53,6 +73,8 @@ To restore a previous application, right-click a file of that type in Files, sel
 **Wrong icon in search.** Check the icon paths in the script's output. If it reports a fallback, look in `~/Applications/Nuke17.1v3/plugins/icons/` and set `Icon=` in the corresponding `.desktop` file to the full path of the correct image.
 
 **Correct icon in search but a gear in the dock.** GNOME may have trouble matching the running window to its launcher. Close the app and reopen it from the new search result. Launching the executable directly skips the window name set by the shortcut.
+
+These examples use Nuke 17.1v3. Substitute the selected build number when checking another version.
 
 | Menu entry | Launch flag | Expected window instance |
 | --- | --- | --- |
@@ -70,7 +92,13 @@ Compare the first quoted value with the table. If each edition reports a distinc
 
 ## Remove the shortcuts
 
-In Files, press **Ctrl+L** and enter `~/.local/share/applications/`. Move the three launchers listed above and the two file handlers (`NukeNC17.1v3.desktop` and `NukeIndie17.1v3.desktop`) to the Trash. To restore a previous shortcut, copy it back from the backup folder printed during setup.
+In Files, press **Ctrl+L** and enter `~/.local/share/applications/`. Fresh installs create `Nuke-current.desktop`, `NukeX-current.desktop`, `NukeStudio-current.desktop`, `NukeNC-current.desktop` and `NukeIndie-current.desktop`. Upgrades can keep older filenames. To identify the files to move to the Trash, run the following command.
+
+```bash
+grep -lFx "X-NukeShortcuts-Managed=true" ~/.local/share/applications/Nuke*.desktop
+```
+
+Move only the listed launchers to the Trash. To restore a previous shortcut, copy it back from the backup folder printed during setup.
 
 To remove the file types and icon too, move `~/.local/share/mime/packages/local-nuke-scripts.xml` and the `foundry-nuke-script` icon under `~/.local/share/icons/hicolor/<size>/mimetypes/` to the Trash. Refresh the databases and reopen Files.
 
