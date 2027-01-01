@@ -2,31 +2,49 @@
 
 [Dock icon (X11)](#fix-the-missing-houdini-dock-icon-x11) · [Console window](#launch-houdini-with-a-console-window) · [Scene file associations and icons](#scene-file-associations-and-icons) · [Updating Houdini](#updating-houdini) · [Missing file icon](#if-the-file-icon-is-missing)
 
-> Tested on Ubuntu 24.04.5 LTS (GNOME, X11) with Houdini 22.0.508.
+> The manual dock fix was tested on Ubuntu 24.04.5 LTS (GNOME, X11) with Houdini FX 22.0.508.
 
 ## Fix the missing Houdini dock icon (X11)
 
-If Houdini displays a generic gear icon in Ubuntu's dock, the running window may not be correctly associated with its desktop shortcut.
+If Ubuntu search shows the Houdini icon but the dock shows a generic gear, GNOME may be unable to match the running window to its shortcut.
 
-With Houdini open, run:
+1. [Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/linux/associate-houdini.sh) and close Houdini.
+2. In Files, right-click the script, enable **Properties → Executable as Program**, then right-click it again and choose **Run as a Program**.
+3. Open Houdini from Ubuntu’s application menu and check the dock. If a pinned shortcut still points to an older build, unpin it and pin the new one.
+
+The script sets `StartupWMClass=Houdini FX` on a user-level copy of the selected build’s launcher. It keeps the launch command and terminal settings intact. If it can’t find a matching launcher, it adds a **Houdini FX** menu entry using the scene opener. The script also [sets the default application for Houdini scenes](#scene-file-associations-and-icons).
+
+When you switch builds, the script undoes its changes to the previous launcher unless you’ve edited it since setup. Backups of customised launchers are stored in `~/.local/share/local-houdini-scene/` as `launcher-*.bak`.
+
+### If the dock still shows a gear
+
+With Houdini open, run the following command.
 
 ```bash
 xprop WM_CLASS
 ```
 
-Click the Houdini window. The expected output is:
+Click the Houdini window. For Houdini FX, expect the following output.
 
 ```text
 WM_CLASS(STRING) = "Houdini FX", "Houdini FX"
 ```
 
-Locate the installed desktop shortcut:
+If the window class differs, substitute the second quoted value in the following command and run it again after each build update.
+
+```bash
+HOUDINI_WM_CLASS="Houdini FX" bash ~/Downloads/associate-houdini.sh
+```
+
+### Manual dock fix
+
+To fix just the dock while keeping your existing scene associations, locate the installed desktop shortcut.
 
 ```bash
 find /usr/share/applications -iname '*houdini*.desktop'
 ```
 
-Create a user-level copy, replacing the build number with your installed version:
+Create a user-level copy, replacing the build number with your installed version.
 
 ```bash
 mkdir -p ~/.local/share/applications
@@ -35,13 +53,13 @@ cp -n /usr/share/applications/com.sidefx.houdini22.0.508.desktop \
    ~/.local/share/applications/
 ```
 
-Edit the shortcut:
+Edit the shortcut.
 
 ```bash
 nano ~/.local/share/applications/com.sidefx.houdini22.0.508.desktop
 ```
 
-Add or update the following entry under `[Desktop Entry]`:
+Add or update the following entry under `[Desktop Entry]`.
 
 ```ini
 StartupWMClass=Houdini FX
@@ -77,7 +95,7 @@ These changes are specific to the installed build and may need to be reapplied a
 
 ## Scene file associations and icons
 
-[Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/linux/associate-houdini.sh) to open `.hip`, `.hiplc` and `.hipnc` scenes in Houdini by double-clicking them. The [script](associate-houdini.sh) selects the newest detected Houdini build and looks for its icon. If you used an older copy of the script, download the updated one once.
+[Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/linux/associate-houdini.sh) to open `.hip`, `.hiplc` and `.hipnc` scenes in Houdini by double-clicking them. The [script](associate-houdini.sh) selects the newest detected Houdini build, looks for its icon and applies the [dock fix](#fix-the-missing-houdini-dock-icon-x11). If you used an older copy of the script, download the updated one once.
 
 1. In Ubuntu Files, right-click the downloaded script, open **Properties** and enable **Executable as Program**. You only need to do this once per download.
 2. Right-click the script and select **Run as a Program**. Setup shows the installation folder it selected. If it can’t find a build, choose the folder containing `bin/houdini`, for example `/opt/hfs22.0.508`.
@@ -94,7 +112,7 @@ bash ~/Downloads/associate-houdini.sh
 
 Setup checks `~/Applications`, `/opt`, `/usr/local`, `~/opt`, `~/.local/opt`, your home folder and the installation named by `$HFS` if set. It also checks common SideFX and Houdini subfolders. Each build needs an executable `bin/houdini` and a readable `houdini_setup.bash` or `houdini_setup`.
 
-Setup compares version numbers in folder names, so `hfs22.0.100` ranks above `hfs22.0.99`. Unversioned folders come last. All three scene types keep opening in the selected build until you run setup again. The dock and console settings above are separate.
+Setup compares version numbers in folder names, so `hfs22.0.100` ranks above `hfs22.0.99`. Unversioned folders come last. All three scene types keep opening in the selected build until you run setup again. Setup also applies the dock fix to the selected build. Optional console settings are specific to each launcher.
 
 **List detected builds** in priority order without changing any settings.
 

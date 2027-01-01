@@ -7,7 +7,7 @@ root=
 case ${1:-} in
     -h|--help)
         echo "Usage: bash associate-houdini.sh [--list | --choose | INSTALL_FOLDER [ICON]]"
-        echo "Run without arguments to associate scenes with the newest detected build."
+        echo "Run without arguments to associate scenes and set the dock icon for the newest build."
         exit 0 ;;
     --list|--choose) mode=$1 ;;
     -*) echo "Unknown option $1. Run with --help for usage." >&2; exit 2 ;;
@@ -66,7 +66,7 @@ if [[ -z "$root" ]]; then
     fi
 fi
 gui=false
-title="Houdini scene setup"
+title="Houdini desktop setup"
 if [[ ! -t 0 && -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then
     if command -v zenity >/dev/null; then
         gui=true
@@ -275,13 +275,17 @@ fi
 {
     printf '#!/usr/bin/env bash\nbuild=%q\n' "$root"
     cat <<'OPENER'
-scene=$1
+scene=${1:-}
 set --
 cd "$build" || { command -v zenity >/dev/null && zenity --error --text="Houdini installation moved. Run the association setup again."; exit 1; }
 if [[ -f ./houdini_setup.bash && -r ./houdini_setup.bash ]]; then
     source ./houdini_setup.bash
 else
     source ./houdini_setup
+fi
+if [[ -z "$scene" ]]; then
+    cd "$HOME" || exit 1
+    exec "$build/bin/houdini"
 fi
 cd "$(dirname -- "$scene")" || exit 1
 exec "$build/bin/houdini" "$scene"
@@ -316,13 +320,137 @@ NoDisplay=true
 Terminal=false
 MimeType=$mime;
 DESKTOP
+
+# Give GNOME one visible launcher for the selected build's X11 window class.
+# The launcher may have a custom console command. Preserve it and all actions.
+configure_dock() {
+    /usr/bin/python3 - "$root" "$data" "$desktop" "$fallback" <<'PY'
+import json, os, re, sys, tempfile
+from pathlib import Path
+
+root, data = map(Path, sys.argv[1:3])
+scene_id, icon = sys.argv[3:]
+apps = data / "applications"
+state = data / "local-houdini-scene" / "dock.json"
+wmclass = os.environ.get("HOUDINI_WM_CLASS", "").strip() or "Houdini FX"
+if any(c in wmclass for c in "\r\n"):
+    sys.exit("Invalid window class.")
+version = re.search(r"\d+\.\d+\.\d+", root.name)
+vendor_id = f"com.sidefx.houdini{version.group()}.desktop" if version else None
+
+
+def write(path, text):
+    if path.is_symlink():
+        sys.exit(f"Refusing to replace symlink {path}")
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        new = Path(tmp) / path.name
+        new.write_text(text, encoding="utf-8")
+        new.chmod(path.stat().st_mode & 0o777 if path.exists() else 0o644)
+        new.replace(path)
+
+
+def select_launcher():
+    seen = {scene_id}
+    choices = []
+    dirs = os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+    for base in [data, *map(Path, dirs.split(":"))]:
+        if not base.is_absolute():
+            continue
+        for file in sorted((base / "applications").glob("*.desktop")):
+            if file.name in seen:
+                continue
+            seen.add(file.name)
+            try:
+                text = file.read_text(encoding="utf-8")
+            except (OSError, UnicodeError):
+                continue
+            section = re.search(r"(?ms)^\[Desktop Entry\][ \t]*\n(.*?)(?=^\[|\Z)", text)
+            if not section:
+                continue
+            fields = dict(re.findall(r"(?m)^([\w-]+)=(.*)$", section[1]))
+            if (fields.get("Type") != "Application" or fields.get("Hidden") == "true"
+                    or fields.get("NoDisplay") == "true" or not fields.get("Exec")):
+                continue
+            title = fields.get("Name", "").casefold()
+            if not re.match(r"^(sidefx )?houdini(?:\s*fx)?(?:\s|\d|$)", title):
+                continue
+            if re.search(r"launcher|help|engine|license|indie|core|apprentice|viewer|server|install|shell|terminal|debug|education", title):
+                continue
+            # Match the actual program path, including commands wrapped in a terminal.
+            command = fields["Exec"]
+            direct = re.search(re.escape(str(root)) + r"""/bin/houdini(?:fx)?(?=["'\s]|$)""", command)
+            if direct or file.name == vendor_id:
+                choices.append(((not direct, file.name != vendor_id, "fx" not in title),
+                                file.name, text, section))
+    return min(choices, key=lambda item: item[:2]) if choices else None
+
+
+def set_field(section, key, value):
+    pattern = rf"(?m)^{key}=.*$"
+    line = f"{key}={value}"
+    if re.search(pattern, section):
+        return re.sub(pattern, lambda _: line, section)
+    return section.rstrip("\n") + "\n" + line + "\n"
+
+
+match = select_launcher()
+target = apps / (match[1] if match else scene_id)
+previous = json.loads(state.read_text()) if state.exists() else {}
+# Withdraw only our unchanged override when switching builds. A user's later
+# edits always take precedence over the saved copy.
+if previous and previous["id"] != target.name:
+    old = apps / previous["id"]
+    if old.parent == apps and old.suffix == ".desktop" and old.is_file() and not old.is_symlink():
+        if old.read_text() == previous["installed"]:
+            if previous["original"] is None:
+                old.unlink()
+            else:
+                write(old, previous["original"])
+        else:
+            print(f"Kept edited launcher {old}. Check for a conflicting StartupWMClass.")
+    state.unlink()
+    previous = {}
+
+if match:
+    _, _, text, section = match
+    part = set_field(section[1], "StartupWMClass", wmclass)
+    existing = re.search(r"(?m)^Icon=(.*)$", part)
+    value = existing[1].strip() if existing else ""
+    if icon != "application-x-generic" and (not value or value == "application-x-generic"
+            or (value.startswith("/") and not Path(value).is_file())):
+        part = set_field(part, "Icon", icon)
+    updated = text[:section.start(1)] + part + text[section.end(1):]
+    if updated != text:
+        original = text if target.exists() else None
+        if previous and previous["installed"] == original:
+            original = previous["original"]
+        if original is not None:
+            with tempfile.NamedTemporaryFile("w", dir=state.parent, prefix="launcher-",
+                                             suffix=".bak", delete=False) as backup:
+                backup.write(original)
+        write(target, updated)
+        write(state, json.dumps(dict(id=target.name, original=original, installed=updated)))
+else:
+    # No matching menu entry. Let the existing scene opener also start an empty session.
+    text = target.read_text().replace("Name=Houdini (Scene Files)", "Name=Houdini FX")
+    write(target, text.replace("NoDisplay=true", f"StartupWMClass={wmclass}"))
+print(f"Dock launcher is {target} ({wmclass}). Restart Houdini to apply.")
+PY
+}
+if dock_note=$(configure_dock); then
+    echo "$dock_note"
+else
+    dock_note="Dock setup failed. See the manual StartupWMClass steps in the wiki."
+    echo "$dock_note" >&2
+fi
+
 update-mime-database "$data/mime"
 if command -v update-desktop-database >/dev/null; then
     update-desktop-database "$apps"
 fi
 gio mime "$mime" "$desktop"
 if "$gui"; then
-    zenity --info --title="$title" --no-markup --text="Houdini will open .hip, .hiplc and .hipnc scenes using $root.$icon_note Reopen Files and double-click a scene to try it." || true
+    zenity --info --title="$title" --no-markup --text="Houdini will open .hip, .hiplc and .hipnc scenes using $root.$icon_note $dock_note Reopen Files and double-click a scene to try it." || true
 fi
 echo "Done. Reopen Files and double-click a .hip, .hiplc or .hipnc scene."
 echo "After updating Houdini, rerun this script to use the newest build."
