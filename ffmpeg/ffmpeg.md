@@ -5,7 +5,7 @@
 | Windows | [FFmpeg Batch Files](windows/README.md) | Drag videos or folders onto a `.bat` file in File Explorer. |
 | Linux | [FFmpeg Linux Scripts](linux/README.md) | Run a `.sh` file in the terminal or use the Scripts menu in Ubuntu Files. |
 
-Both folders include tools for GIFs, image sequences, PNG extraction and H.264 transcoding. They share [ACEScg_to_sRGB.cube](ACEScg_to_sRGB.cube) for EXR sequences.
+Both folders include tools for GIFs, image sequences, PNG extraction and H.264 transcoding. Each folder includes its own copy of `ACEScg_to_sRGB.cube` for EXR sequences, so you can copy just the folder you need.
 
 ## Convert an image sequence to video
 

@@ -3,7 +3,6 @@ set -uo pipefail
 script=$(realpath -- "$0") || exit 1
 script_dir=$(dirname -- "$script")
 lut="$script_dir/ACEScg_to_sRGB.cube"
-if [[ ! -f $lut ]]; then lut="$script_dir/../ACEScg_to_sRGB.cube"; fi
 crop='crop=trunc(iw/2)*2:trunc(ih/2)*2'
 
 if [[ -n ${NAUTILUS_SCRIPT_CURRENT_URI:-} && ! -t 0 ]]; then

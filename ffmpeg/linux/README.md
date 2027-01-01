@@ -14,7 +14,7 @@ cd ffmpeg/linux
 chmod +x gif.sh img_seq_to_h264.sh video_to_img_seq.sh video_transcode.sh
 ```
 
-If you download individual scripts, keep [ffmpeg_common.bash](ffmpeg_common.bash) in the same folder as the `.sh` files. For ACEScg EXRs, download [ACEScg_to_sRGB.cube](../ACEScg_to_sRGB.cube) into that folder too. If you cloned the wiki, the scripts find the shared LUT in the parent folder automatically.
+If you download individual scripts, keep [ffmpeg_common.bash](ffmpeg_common.bash) in the same folder as the `.sh` files. For ACEScg EXRs, keep the included [ACEScg_to_sRGB.cube](ACEScg_to_sRGB.cube) beside the scripts too.
 
 ## Convert files
 
