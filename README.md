@@ -8,7 +8,7 @@ This library is continuously being updated.
 
 | Software | What's inside |
 | --- | --- |
-| [After Effects](after_effects/index.md) | Expressions, animation controls, tracking, text, color, background rendering and troubleshooting |
+| [After Effects](after_effects/index.md) | Expressions, animation controls, tracking, text, color, background rendering, troubleshooting and [project files](after_effects/index.md#projects) |
 | [Blender](blender/blender.md) | Render paths and batch rendering on Windows |
 | [Cinema 4D](c4d/index.md) | Numeric fields, MoGraph formulas, generative splines and Python tags |
 | [DaVinci Resolve (Fusion)](davinci_resolve/davinci_resolve.md) | Cinema 4D motion vectors, posterized time and a [MediaIn to Loader script](davinci_resolve/davinci_resolve.md#convert-mediain-nodes-to-loaders) |

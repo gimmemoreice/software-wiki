@@ -1,6 +1,6 @@
 # After Effects
 
-[Motion and tracking](#motion-and-tracking) · [Space and scale](#space-and-scale) · [Text and dimensions](#text-and-dimensions) · [Time and audio](#time-and-audio) · [Layer and comp names](#layer-and-comp-names) · [Color and data](#color-and-data) · [Troubleshooting](#troubleshooting)
+[Motion and tracking](#motion-and-tracking) · [Space and scale](#space-and-scale) · [Text and dimensions](#text-and-dimensions) · [Time and audio](#time-and-audio) · [Layer and comp names](#layer-and-comp-names) · [Color and data](#color-and-data) · [Troubleshooting](#troubleshooting) · [Projects](#projects)
 
 [Background Rendering](background_rendering.md)
 
@@ -70,3 +70,9 @@
 ## Troubleshooting
 
 - [Force Crash and Recovery](troubleshooting/force_crash_and_recovery.md)
+
+## Projects
+
+- [Grid System](projects/__grid-system.aep) lets you adjust rows, columns, gutters and margins. Choose an output folder before rendering.
+- [Project Metadata](projects/__projectName-metadata-v001.aep) displays frame rate and timecode. The referenced `4K Format Guides.png` is missing from this download. Relink it in the Project panel if you have a copy.
+- [Screen Texture](projects/_screen-texture.aep) uses the `ctrl` layer to adjust the texture width and border.
