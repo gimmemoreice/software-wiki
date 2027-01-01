@@ -1,6 +1,6 @@
 # After Effects
 
-[Motion and tracking](#motion-and-tracking) · [Space and scale](#space-and-scale) · [Text and dimensions](#text-and-dimensions) · [Time and audio](#time-and-audio) · [Layer and comp names](#layer-and-comp-names) · [Color and data](#color-and-data) · [Troubleshooting](#troubleshooting) · [Projects](#projects)
+[Motion and tracking](#motion-and-tracking) · [Space and scale](#space-and-scale) · [Text and dimensions](#text-and-dimensions) · [Time and audio](#time-and-audio) · [Layer and comp names](#layer-and-comp-names) · [Color and data](#color-and-data) · [Troubleshooting](#troubleshooting) · [Projects](#projects) · [External resources](#external-resources)
 
 [Background Rendering](background_rendering.md)
 
@@ -76,3 +76,7 @@
 - [Grid System](projects/grid_system.aep) lets you adjust rows, columns, gutters and margins.
 - [Project Metadata](projects/project_metadata_v001.aep) displays frame rate and timecode. Keep [4k_format_guides.png](projects/assets/4k_format_guides.png) in the `assets` folder beside the project file.
 - [Screen Texture](projects/screen_texture.aep) uses the `ctrl` layer to adjust the texture width and border.
+
+## External resources
+
+- [After Effects Tricks](https://docs.google.com/spreadsheets/d/1a3ArTUHAJwVi-ObZofvz6IfrKbSGSENlaTIRTs8pAJU/edit?gid=0#gid=0) · Community spreadsheet containing expressions, shortcuts, tips and scripts.
