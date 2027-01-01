@@ -1,6 +1,6 @@
 # Houdini
 
-[Expressions](#expressions) · [Wrangles](#wrangles) · [Python](#python) · [Render](#render) · [TOPs](#tops)
+[Expressions](#expressions) · [Wrangles](#wrangles) · [Python](#python) · [Render](#render) · [TOPs](#tops) · [Projects](#projects)
 
 ## Expressions
 
@@ -33,3 +33,7 @@
 ## TOPs
 
 - [Batch Removal of RAT Files](tops/batch_remove_rat_files.md)
+
+## Projects
+
+- [Book Rig](projects/Book_Rig_H21_v022.hip). Open in Houdini 21.0.512 and use `/obj/BOOK_RIG/CTRL_BOOK` to adjust the covers, spine and page turns.

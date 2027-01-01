@@ -14,7 +14,7 @@ This library is continuously being updated.
 | [DaVinci Resolve (Fusion)](davinci_resolve/davinci_resolve.md) | Cinema 4D motion vectors, posterized time and a [MediaIn to Loader script](davinci_resolve/davinci_resolve.md#convert-mediain-nodes-to-loaders) |
 | [FFmpeg](ffmpeg/ffmpeg.md) | Command-line snippets for video conversion, image sequences, resizing, cropping and GIFs, plus [FFmpeg Batch Files](ffmpeg/ffmpeg_batch_files.md) |
 | [Git Cheat Sheet](git/git.md) | Setup, daily workflows, [sparse checkout](git/git.md#sparse-checkout), branches, history and [troubleshooting rejected pushes](git/git.md#troubleshoot-a-rejected-push) |
-| [Houdini](houdini/index.md) | HScript expressions, VEX wrangles, Python, rendering and TOPs |
+| [Houdini](houdini/index.md) | HScript expressions, VEX wrangles, Python, rendering, TOPs and the [Book Rig project](houdini/index.md#projects) |
 | [Nuke](nuke/nuke.md) | Frame expressions, Python scripts and batch node operations, plus [Nuke Tools](nuke/nuke_tools.md) |
 
 ## System tools
