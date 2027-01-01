@@ -1,4 +1,6 @@
-# DaVinci Resolve (Fusion)
+# DaVinci Resolve
+
+[Install Resolve on Ubuntu](linux/linux_desktop_integration.md) · [Fix the dock icon](linux/linux_desktop_integration.md#fix-the-dock-icon)
 
 ## Convert MediaIn nodes to Loaders
 

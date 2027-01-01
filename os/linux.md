@@ -2,6 +2,8 @@
 
 For Bash scripts that create project folders, see [Project Folder Templates](project_templates/project_folder_templates.md#linux).
 
+For DaVinci Resolve, see [Ubuntu installation and dock icon](../davinci_resolve/linux/linux_desktop_integration.md).
+
 For Nuke, NukeX and Nuke Studio, see [Ubuntu shortcuts and dock icons](../nuke/linux/linux_desktop_integration.md).
 
 ## Disable Wacom touch permanently (X11)
