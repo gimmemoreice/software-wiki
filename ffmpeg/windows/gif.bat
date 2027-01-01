@@ -13,6 +13,7 @@ REM Requires ffmpeg and ffprobe in PATH
 REM -----------------------------------------
 
 set "ACES_LUT=%~dp0ACEScg_to_sRGB.cube"
+if not exist "!ACES_LUT!" set "ACES_LUT=%~dp0..\ACEScg_to_sRGB.cube"
 
 if "%~1"=="" (
     echo Drag and drop folders and/or video files onto this .bat file.

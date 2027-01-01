@@ -1,6 +1,6 @@
 # FFmpeg Batch Files
 
-[Windows](../os/windows.md) · [FFmpeg](ffmpeg.md) · [FFmpeg Linux Scripts](ffmpeg_linux_scripts.md)
+[FFmpeg](../ffmpeg.md) · [FFmpeg Linux Scripts](../linux/README.md)
 
 ## Requirements and usage
 
@@ -18,7 +18,7 @@ The script saves one GIF beside each video or sequence folder.
 
 Drag one or more sequence folders onto [img_seq_to_h264.bat](img_seq_to_h264.bat). Enter the playback frame rate or press Enter for 24 fps. The script sorts frames numerically and writes a silent H.264 MP4 beside each folder. For example, a sequence starting with `shot_0001.png` produces `shot.mp4`.
 
-**For both GIF and MP4 sequences**, keep one sequence per folder. The scripts read JPEG, PNG, TIFF and EXR files. For ACEScg EXRs, place [ACEScg_to_sRGB.cube](ACEScg_to_sRGB.cube) beside the script. If the first frame is an EXR, the script applies the LUT automatically when present. Without it, the script warns and continues without the color conversion.
+**For both GIF and MP4 sequences**, keep one sequence per folder. The scripts read JPEG, PNG, TIFF and EXR files. For ACEScg EXRs, the scripts look for [ACEScg_to_sRGB.cube](../ACEScg_to_sRGB.cube) beside the batch file first, then in the parent folder. The script applies the LUT automatically when the first frame is an EXR. Without it, the script warns and continues without the color conversion.
 
 The included ACEScg to sRGB LUT was generated using Foundry software.
 

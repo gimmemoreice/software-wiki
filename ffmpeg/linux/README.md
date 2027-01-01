@@ -1,20 +1,20 @@
 # FFmpeg Linux Scripts
 
-[Linux](../os/linux.md) · [FFmpeg](ffmpeg.md) · [FFmpeg Batch Files](ffmpeg_batch_files.md) for Windows
+[FFmpeg](../ffmpeg.md) · [FFmpeg Batch Files](../windows/README.md) for Windows
 
 Run these Bash scripts in a terminal or from the right-click menu in Ubuntu Files.
 
 ## Set up on Ubuntu 24.04 LTS
 
-Install FFmpeg and FFprobe, then open the wiki’s `ffmpeg` folder. From the root of the repository, run
+Install FFmpeg and FFprobe, then open the wiki’s `ffmpeg/linux` folder. From the root of the repository, run
 
 ```bash
 sudo apt install ffmpeg
-cd ffmpeg
+cd ffmpeg/linux
 chmod +x gif.sh img_seq_to_h264.sh video_to_img_seq.sh video_transcode.sh
 ```
 
-If you download individual scripts, keep [ffmpeg_common.bash](ffmpeg_common.bash) in the same folder as the `.sh` files. For ACEScg EXRs, also download [ACEScg_to_sRGB.cube](ACEScg_to_sRGB.cube) into that folder.
+If you download individual scripts, keep [ffmpeg_common.bash](ffmpeg_common.bash) in the same folder as the `.sh` files. For ACEScg EXRs, download [ACEScg_to_sRGB.cube](../ACEScg_to_sRGB.cube) into that folder too. If you cloned the wiki, the scripts find the shared LUT in the parent folder automatically.
 
 ## Convert files
 
@@ -45,7 +45,7 @@ Both sequence scripts assume EXRs are in ACEScg and apply the wiki’s Foundry-g
 
 ## Optional right-click menu in Ubuntu Files
 
-With GNOME Terminal installed, run these commands from the wiki’s `ffmpeg` folder in Bash.
+With GNOME Terminal installed, run these commands from the wiki’s `ffmpeg/linux` folder in Bash.
 
 ```bash
 menu="$HOME/.local/share/nautilus/scripts/FFmpeg"

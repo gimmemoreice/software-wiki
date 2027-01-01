@@ -12,10 +12,11 @@ REM Requires ffmpeg in PATH
 REM -----------------------------------------
 
 REM --- ACES Configuration ---
-REM Default: Looks for 'ACEScg_to_sRGB.cube' right next to this .bat file.
+REM Look beside the script first, then in the shared FFmpeg folder.
 REM You can also hardcode an absolute path here, e.g.:
 REM set "ACES_LUT=C:\LUTs\ACEScg_to_sRGB.cube"
 set "ACES_LUT=%~dp0ACEScg_to_sRGB.cube"
+if not exist "!ACES_LUT!" set "ACES_LUT=%~dp0..\ACEScg_to_sRGB.cube"
 
 if "%~1"=="" (
     echo Drag and drop one or more folders onto this .bat file.
