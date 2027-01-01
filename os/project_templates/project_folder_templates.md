@@ -18,15 +18,8 @@ Double-click the downloaded `.bat` file. Press any key to close the window when 
 
 ## Linux
 
-Open a terminal in the folder containing the downloaded script and run the command for your template.
-
-| Template | Command |
-| --- | --- |
-| Solo | `bash file_structure_solo.sh` |
-| Post-production | `bash file_structure_post.sh` |
-| Animation | `bash file_structure_animation.sh` |
-
-You can also type `bash` followed by a space, drag the script into Terminal and press **Enter**. Neither method requires `sudo` or a change to file permissions.
+1. In Ubuntu Files, right-click the downloaded `.sh` file, open **Properties** and enable **Executable as Program**. You only need to do this once per script.
+2. Right-click the script and select **Run as a Program** to create the project folder beside it.
 
 ## Solo project
 
