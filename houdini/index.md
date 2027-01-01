@@ -1,6 +1,10 @@
 # Houdini
 
-[Startup scripts](#startup-scripts) · [Expressions](#expressions) · [Wrangles](#wrangles) · [Python](#python) · [Render](#render) · [TOPs](#tops) · [Projects](#projects)
+[Linux desktop integration](#linux-desktop-integration) · [Startup scripts](#startup-scripts) · [Expressions](#expressions) · [Wrangles](#wrangles) · [Python](#python) · [Render](#render) · [TOPs](#tops) · [Projects](#projects)
+
+## Linux desktop integration
+
+- [Linux Desktop Integration](linux_desktop_integration.md)
 
 ## Startup scripts
 
