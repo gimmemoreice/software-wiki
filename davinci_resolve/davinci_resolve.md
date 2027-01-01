@@ -18,7 +18,7 @@ floor(time/12)*12
 
 ## Convert MediaIn nodes to Loaders
 
-I created this script because Loader nodes gave me faster playback than MediaIn nodes in Fusion. It replaces selected MediaIn nodes that have a file path with Loaders named after the source files.
+This script replaces selected MediaIn nodes that have a file path with Loader nodes named after the source files. Using Loaders can improve playback performance in Fusion.
 
 On Windows, save [convert_mediain_to_loader.lua](convert_mediain_to_loader.lua) in the following folder.
 
