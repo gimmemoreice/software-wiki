@@ -1,5 +1,7 @@
 # Linux
 
+[Create an app shortcut with a custom icon](#create-an-app-shortcut-with-a-custom-icon) · [Disable Wacom touch permanently (X11)](#disable-wacom-touch-permanently-x11)
+
 For Bash scripts that create project folders, see [Project Folder Templates](project_templates/project_folder_templates.md#linux).
 
 For DaVinci Resolve, see [Ubuntu installation and dock icon](../davinci_resolve/linux/linux_desktop_integration.md).
