@@ -72,3 +72,29 @@ Launch Houdini from the Ubuntu application menu or dock rather than SideFX Launc
 Minimize the console instead of closing it, as closing it may terminate Houdini.
 
 These changes are specific to the installed build and may need to be reapplied after installing a new version.
+
+## Scene file associations and icons
+
+Double-click a `.hip`, `.hiplc` or `.hipnc` file in Ubuntu Files to open it in Houdini. The [setup script](associate-houdini.sh) registers all three extensions for your user account and looks for the Houdini icon in the desktop shortcut and installation folder. It leaves your scenes and existing application shortcut unchanged.
+
+1. [Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/associate-houdini.sh) and save it in **Downloads**.
+2. Open Terminal and run the script without `sudo`.
+
+   ```bash
+   bash "$HOME/Downloads/associate-houdini.sh"
+   ```
+
+3. If you have several Houdini builds, enter the number of the one you want. If the script cannot find Houdini, paste the installation folder, for example `/opt/hfs22.0.508`.
+4. Reopen Files and double-click a scene. Check that Houdini loads the selected file and that Files shows the Houdini icon.
+
+Run the script again to switch builds or if you remove the selected build after an upgrade.
+
+### If the file icon is missing
+
+If the script printed `Using Houdini icon from` but Files still shows a generic icon, finish any file transfers, quit Files with `nautilus -q` and reopen it.
+
+If the script could not find the icon, the file associations still work. Run it again with the Houdini installation folder and a PNG or SVG icon as arguments. Replace both paths with your own.
+
+```bash
+bash "$HOME/Downloads/associate-houdini.sh" /opt/hfs22.0.508 "$HOME/Pictures/houdini.png"
+```
