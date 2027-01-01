@@ -1,6 +1,6 @@
 # Nuke
 
-For installation, Write defaults and the three toolbar commands, see [Nuke Tools](nuke_tools.md).
+[Ubuntu shortcuts and dock icons](linux/linux_desktop_integration.md) · [Nuke Tools](nuke_tools.md) for Write defaults and toolbar commands
 
 [Frame expressions](#frame-expressions) · [Python scripts](#python-scripts)
 
