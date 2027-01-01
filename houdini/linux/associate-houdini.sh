@@ -1,7 +1,70 @@
 #!/usr/bin/env bash
 # Ubuntu / GNOME. Use Run as a Program in Files or run with Bash.
-# Optional arguments: Houdini installation directory, then a PNG or SVG icon path.
+# With no arguments, select the highest installed build number.
 set -euo pipefail
+mode=auto
+root=
+case ${1:-} in
+    -h|--help)
+        echo "Usage: bash associate-houdini.sh [--list | --choose | INSTALL_FOLDER [ICON]]"
+        echo "Run without arguments to associate scenes with the newest detected build."
+        exit 0 ;;
+    --list|--choose) mode=$1 ;;
+    -*) echo "Unknown option $1. Run with --help for usage." >&2; exit 2 ;;
+    *) root=${1:-} ;;
+esac
+if (( $# > 2 )) || [[ "$mode" != auto && $# -gt 1 ]]; then
+    echo "Unexpected arguments. Run with --help for usage." >&2
+    exit 2
+fi
+
+is_houdini() {
+    [[ -n "$1" && -f "$1/bin/houdini" && -x "$1/bin/houdini" &&
+       ( ( -f "$1/houdini_setup.bash" && -r "$1/houdini_setup.bash" ) ||
+         ( -f "$1/houdini_setup" && -r "$1/houdini_setup" ) ) ]]
+}
+
+# Sort only on the numeric version, never the parent directory or install time.
+# Resolve aliases before deduplicating. Don't source setup files during discovery.
+detect_builds() (
+    shopt -s nullglob nocaseglob nocasematch
+    local base parent folder path leaf version
+    local -a folders=()
+    local -A seen=()
+    for base in "$HOME/Applications" /opt /usr/local "$HOME/opt" "$HOME/.local/opt" "$HOME"; do
+        for parent in "$base" "$base/sidefx" "$base/SideFX"; do
+            folders+=("$parent"/hfs* "$parent"/houdini* \
+                      "$parent"/{Houdini,houdini}/{hfs*,houdini*,[0-9]*})
+        done
+    done
+    folders+=("${HFS:-}")
+    for folder in "${folders[@]}"; do
+        is_houdini "$folder" || continue
+        path=$(realpath -- "$folder") || continue
+        [[ -z "${seen[$path]:-}" && "$path" != *$'\n'* ]] || continue
+        seen[$path]=1
+        version=0
+        for leaf in "${path##*/}" "${folder##*/}"; do
+            if [[ "$leaf" =~ ^((hfs|houdini)[[:space:]_-]*)?([0-9]+\.[0-9]+(\.[0-9]+)*)($|[-_[:space:]]) ]]; then
+                version=${BASH_REMATCH[3]}
+                break
+            fi
+        done
+        printf '%s\t%s\n' "$version" "$path"
+    done | LC_ALL=C sort -s -k1,1Vr | cut -f2-
+)
+
+if [[ -z "$root" ]]; then
+    mapfile -t builds < <(detect_builds)
+    if [[ "$mode" == --list ]]; then
+        if (( ${#builds[@]} == 0 )); then
+            echo "No Houdini installations detected." >&2
+            exit 1
+        fi
+        printf '%s\n' "${builds[@]}"
+        exit 0
+    fi
+fi
 gui=false
 title="Houdini scene setup"
 if [[ ! -t 0 && -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then
@@ -33,44 +96,36 @@ fi
 for tool in update-mime-database gio; do
     command -v "$tool" >/dev/null || fail "Missing command: $tool"
 done
-is_houdini() {
-    [[ -n "$1" && -x "$1/bin/houdini" && ( -r "$1/houdini_setup" || -r "$1/houdini_setup.bash" ) ]]
-}
-root=${1:-}
 if [[ -z "$root" ]]; then
-    shopt -s nullglob
-    builds=()
-    for folder in /opt/hfs* /opt/sidefx/hfs* /opt/sidefx/houdini* /opt/houdini* "$HOME"/hfs* "$HOME"/opt/hfs* "${HFS:-}"; do
-        if is_houdini "$folder"; then
-            builds+=("$(realpath "$folder")")
-        fi
-    done
     if (( ${#builds[@]} )); then
-        mapfile -t builds < <(printf '%s\n' "${builds[@]}" | sort -Vru)
         root=${builds[0]}
-        if (( ${#builds[@]} > 1 )) && "$gui"; then
-            root=$(zenity --list --title="$title" --width=520 --height=300 \
-                --text="Choose the Houdini build to open scenes with." \
-                --column="Installation folder" "${builds[@]}") || exit 0
-            [[ -n "$root" ]] || exit 0
-        elif (( ${#builds[@]} > 1 )); then
-            echo "Choose the Houdini build to use for double-clicks."
-            select folder in "${builds[@]}"; do
-                if [[ -n "$folder" ]]; then root=$folder; break; fi
-            done || exit 1
+        if [[ "$mode" == --choose ]] && (( ${#builds[@]} > 1 )); then
+            if "$gui"; then
+                root=$(zenity --list --title="$title" --width=520 --height=300 \
+                    --text="Choose the Houdini build to open scenes with." \
+                    --column="Installation folder" "${builds[@]}") || exit 0
+                [[ -n "$root" ]] || exit 0
+            else
+                echo "Choose the Houdini build to use for double-clicks."
+                root=
+                select folder in "${builds[@]}"; do
+                    if [[ -n "$folder" ]]; then root=$folder; break; fi
+                done
+                [[ -n "$root" ]] || exit 1
+            fi
         fi
     elif "$gui"; then
         root=$(zenity --file-selection --directory --filename=/opt/ \
             --title="Choose your Houdini installation folder") || exit 0
     else
         echo 'Houdini was not detected. In Houdini, open Windows > Hscript Textport and type echo $HFS.'
-        read -r -p 'Paste the installation folder here (without quotes): ' root
+        read -r -p 'Paste the installation folder here (without quotes): ' root || fail 'No installation selected. No settings changed.'
     fi
 fi
 if ! is_houdini "$root"; then
     fail "No Houdini installation found at $root. Choose the folder containing bin/houdini. No settings changed."
 fi
-root=$(realpath "$root")
+root=$(realpath -- "$root")
 echo "Using $root"
 data=${XDG_DATA_HOME:-"$HOME/.local/share"}
 apps="$data/applications"
@@ -128,10 +183,9 @@ def candidates():
                 continue
             if fields.get("Icon"):
                 entries.append((str(root) not in entry, "fx" not in title, fields["Icon"].strip()))
-    for _, _, icon in sorted(entries):
-        yield from resolve(icon)
-    for icon in ("houdini", "houdinifx", "houdini-fx", "sidefx-houdini", "houdini-indie"):
-        yield from resolve(icon)
+    for other_build, _, icon in sorted(entries):
+        if not other_build:
+            yield from resolve(icon)
     # Some installations ship the logo without creating a menu shortcut.
     files = []
     archives = []
@@ -150,6 +204,12 @@ def candidates():
                         yield (item.filename, z.read(item))
         except (OSError, zipfile.BadZipFile):
             continue
+    # Only fall back to shared icons and other builds after checking this one.
+    for icon in ("houdini", "houdinifx", "houdini-fx", "sidefx-houdini", "houdini-indie"):
+        yield from resolve(icon)
+    for other_build, _, icon in sorted(entries):
+        if other_build:
+            yield from resolve(icon)
 
 for source in candidates():
     if isinstance(source, tuple):
@@ -218,7 +278,7 @@ fi
 scene=$1
 set --
 cd "$build" || { command -v zenity >/dev/null && zenity --error --text="Houdini installation moved. Run the association setup again."; exit 1; }
-if [[ -r ./houdini_setup.bash ]]; then
+if [[ -f ./houdini_setup.bash && -r ./houdini_setup.bash ]]; then
     source ./houdini_setup.bash
 else
     source ./houdini_setup
@@ -265,4 +325,4 @@ if "$gui"; then
     zenity --info --title="$title" --no-markup --text="Houdini will open .hip, .hiplc and .hipnc scenes using $root.$icon_note Reopen Files and double-click a scene to try it." || true
 fi
 echo "Done. Reopen Files and double-click a .hip, .hiplc or .hipnc scene."
-echo "Run this setup again to switch to another Houdini build."
+echo "After updating Houdini, rerun this script to use the newest build."
