@@ -36,4 +36,4 @@
 
 ## Projects
 
-- [Book Rig](projects/Book_Rig_H21_v022.hip). Open in Houdini 21.0.512 and use `/obj/BOOK_RIG/CTRL_BOOK` to adjust the covers, spine and page turns.
+- [Book Rig](projects/book_rig_h21_v022.hip). Open in Houdini 21.0.512 and use `/obj/BOOK_RIG/CTRL_BOOK` to adjust the covers, spine and page turns.
