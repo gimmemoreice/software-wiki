@@ -3,7 +3,7 @@
 | Platform | Scripts | How to run |
 | --- | --- | --- |
 | Windows | [FFmpeg Batch Files](windows/README.md) | Drag videos or folders onto a `.bat` file in File Explorer. |
-| Linux | [FFmpeg Linux Scripts](linux/README.md) | Run a `.sh` file in the terminal or use the Scripts menu in Ubuntu Files. |
+| Linux | [FFmpeg Linux Scripts](linux/README.md) | Right-click videos or sequence folders in Ubuntu Files and choose **Scripts → FFmpeg**. |
 
 Both folders include tools for GIFs, image sequences, PNG extraction and H.264 transcoding. Each folder includes its own copy of `ACEScg_to_sRGB.cube` for EXR sequences, so you can copy just the folder you need.
 
