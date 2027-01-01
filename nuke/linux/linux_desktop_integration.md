@@ -1,8 +1,8 @@
 # Nuke shortcuts on Ubuntu
 
-[Nuke](../nuke.md) · [Create the shortcuts](#create-the-shortcuts) · [Check the dock icon](#check-the-dock-icon)
+[Nuke](../nuke.md) · [Create the shortcuts](#create-the-shortcuts) · [Script files and icons](#script-files-and-icons) · [Check the dock icon](#check-the-dock-icon)
 
-If Nuke launches from the terminal but Ubuntu's application search finds nothing, use [nuke-shortcuts.py](nuke-shortcuts.py) to add separate menu entries for **Nuke**, **NukeX** and **Nuke Studio**. All three use the same executable.
+Use [nuke-shortcuts.py](nuke-shortcuts.py) to add separate menu entries for **Nuke**, **NukeX** and **Nuke Studio**. The same script sets up double-clicking and file icons for `.nk`, `.nknc` and `.nkind` in Ubuntu Files. If you already installed the shortcuts, download the latest script and run it again.
 
 ## Create the shortcuts
 
@@ -19,7 +19,34 @@ If no message appears, run the downloaded script in a terminal to see the result
 python3 ~/Downloads/nuke-shortcuts.py
 ```
 
-The script looks for each product's icon in the Nuke installation. It writes the launchers to `~/.local/share/applications/` by default and backs up any launcher it replaces under `~/.local/share/nuke-shortcut-backups/`. It leaves the Nuke installation and file associations alone.
+The script looks for each product's icon in the Nuke installation. It writes the launchers to `~/.local/share/applications/` by default and backs up any launcher it replaces under `~/.local/share/nuke-shortcut-backups/`. It leaves the Nuke installation and your scripts unchanged.
+
+## Script files and icons
+
+Reopen Files and double-click a trusted script. Existing and new scripts use the standard Nuke icon, including files with uppercase extensions.
+
+| Extension | Opens in | Launch flag |
+| --- | --- | --- |
+| `.nk` | Nuke | None |
+| `.nknc` | Nuke Non-commercial | `--nc` |
+| `.nkind` | Nuke Indie | `--indie` |
+
+Each edition needs its own valid licence or activation. The Non-commercial and Indie handlers stay out of application search. The installer sets these defaults for your account each time it runs.
+
+**If a file still shows a generic icon**, press **Ctrl+R** in Files. If the installer couldn't find the Nuke icon, locate a PNG or SVG under `plugins/icons/`, set `FILE_ICON` near the top of the script and run it again. For example, if this file exists, use the following line.
+
+```python
+FILE_ICON = ROOT / "plugins/icons/NukeApp48.png"
+```
+
+**If the wrong application opens**, check a real script with the following command, replacing the example path. For a `.nknc` file, look for `application/x-nuke-noncommercial` and `foundry-nuke-script`. The second command should list `NukeNC17.1v3.desktop` as the default for this build.
+
+```bash
+gio info -a standard::content-type,standard::icon "shot 01.nknc"
+gio mime application/x-nuke-noncommercial
+```
+
+To restore a previous application, right-click a file of that type in Files, select **Open With**, choose the application and enable **Always use for this file type**. Repeat for each extension you want to change.
 
 ## Check the dock icon
 
@@ -43,6 +70,14 @@ Compare the first quoted value with the table. If each edition reports a distinc
 
 ## Remove the shortcuts
 
-In Files, press **Ctrl+L** and enter `~/.local/share/applications/`. Move only the three launcher files named after the window instances above (with the `.desktop` extension) to the Trash. To restore a previous shortcut, copy it back from the backup folder printed during setup.
+In Files, press **Ctrl+L** and enter `~/.local/share/applications/`. Move the three launchers listed above and the two file handlers (`NukeNC17.1v3.desktop` and `NukeIndie17.1v3.desktop`) to the Trash. To restore a previous shortcut, copy it back from the backup folder printed during setup.
 
-See Foundry's [Linux shortcuts guide](https://support.foundry.com/hc/en-us/articles/360010199779) and [Nuke launch options](https://learn.foundry.com/nuke/content/getting_started/installation/launching_nuke_linux.html).
+To remove the file types and icon too, move `~/.local/share/mime/packages/local-nuke-scripts.xml` and the `foundry-nuke-script` icon under `~/.local/share/icons/hicolor/<size>/mimetypes/` to the Trash. Refresh the databases and reopen Files.
+
+```bash
+update-mime-database ~/.local/share/mime
+update-desktop-database ~/.local/share/applications
+gtk-update-icon-cache -qft ~/.local/share/icons/hicolor
+```
+
+See Foundry's [file association guide](https://support.foundry.com/hc/en-us/articles/360012996299), [Linux shortcuts guide](https://support.foundry.com/hc/en-us/articles/360010199779) and [Nuke launch options](https://learn.foundry.com/nuke/content/getting_started/installation/launching_nuke_linux.html).
