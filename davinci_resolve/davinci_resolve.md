@@ -18,6 +18,12 @@ floor(time/12)*12
 
 ## Convert MediaIn nodes to Loaders
 
-[convert_mediain_to_loader.lua](convert_mediain_to_loader.lua) replaces selected MediaIn nodes that have a file path with Loaders named after the source files. For image sequences such as `shot_[0001-0116].exr`, it opens the first frame, `shot_0001.exr`.
+I created this script because Loader nodes gave me faster playback than MediaIn nodes in Fusion. It replaces selected MediaIn nodes that have a file path with Loaders named after the source files.
 
-Save a copy of the composition first. On the Fusion page, select only the MediaIn nodes you want to replace and run the script from the Lua console. Leave MediaOut unselected. The script deletes the original nodes, so check the downstream connections and frame timing afterward.
+On Windows, save [convert_mediain_to_loader.lua](convert_mediain_to_loader.lua) in the following folder.
+
+```text
+C:\ProgramData\Blackmagic Design\DaVinci Resolve\Fusion\Scripts\
+```
+
+Restart Resolve and save a copy of your composition. On the Fusion page, select only the MediaIn nodes you want to replace and run **convert_mediain_to_loader** from **Workspace → Scripts**. Leave MediaOut unselected. The script deletes the original nodes, so check the downstream connections and frame timing afterward.
