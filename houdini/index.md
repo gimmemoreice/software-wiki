@@ -4,8 +4,8 @@
 
 ## Linux desktop integration
 
-- [Linux Desktop Integration](linux_desktop_integration.md)
-- [Scene file associations and icons](linux_desktop_integration.md#scene-file-associations-and-icons)
+- [Linux Desktop Integration](linux/linux_desktop_integration.md)
+- [Scene file associations and icons](linux/linux_desktop_integration.md#scene-file-associations-and-icons)
 
 ## Startup scripts
 

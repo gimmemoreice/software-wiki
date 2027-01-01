@@ -79,7 +79,7 @@ These changes are specific to the installed build and may need to be reapplied a
 
 Double-click a `.hip`, `.hiplc` or `.hipnc` file in Ubuntu Files to open it in Houdini. The [setup script](associate-houdini.sh) registers all three extensions for your user account and looks for the Houdini icon in the desktop shortcut and installation folder. It leaves your scenes and existing application shortcut unchanged.
 
-1. [Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/associate-houdini.sh) and save it in **Downloads**.
+1. [Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/linux/associate-houdini.sh) and save it in **Downloads**.
 2. Open Terminal and run the script without `sudo`.
 
    ```bash
