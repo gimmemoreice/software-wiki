@@ -1,5 +1,15 @@
 # Linux
 
+[Software Wiki](../README.md) · [Windows](windows.md) · [macOS](macos.md)
+
+## Scripts and workflows
+
+| Tool | Linux guide |
+| --- | --- |
+| FFmpeg | [Run Bash scripts](../ffmpeg/ffmpeg_linux_scripts.md) · [Add a right-click menu in Ubuntu Files](../ffmpeg/ffmpeg_linux_scripts.md#optional-right-click-menu-in-ubuntu-files) |
+| Houdini | [Fix the dock icon on X11](../houdini/linux_desktop_integration.md#fix-the-missing-houdini-dock-icon-x11) · [Launch with a console](../houdini/linux_desktop_integration.md#launch-houdini-with-a-console-window) · [Find the startup scripts folder](../houdini/startup_scripts/startup_scripts.md#installation) |
+| Nuke | [Set up Nuke Tools](../nuke/nuke_tools.md#installation) |
+
 ## Disable Wacom touch permanently (X11)
 
 This is primarily for older Wacom pen-and-touch tablets that lack a dedicated physical button or switch to disable touch input. The Xorg configuration turns off finger touch while leaving pen input, pressure sensitivity and tablet buttons available. Unlike a login script, it is applied when the driver initializes the tablet, including after USB reconnections.

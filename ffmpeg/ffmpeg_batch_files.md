@@ -1,6 +1,6 @@
 # FFmpeg Batch Files
 
-On Linux, see [FFmpeg Linux Scripts](ffmpeg_linux_scripts.md).
+[Windows](../os/windows.md) · [FFmpeg](ffmpeg.md) · [FFmpeg Linux Scripts](ffmpeg_linux_scripts.md)
 
 ## Requirements and usage
 

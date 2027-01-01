@@ -1,6 +1,8 @@
 # FFmpeg Linux Scripts
 
-These Bash scripts cover the same four conversions as the Windows [FFmpeg Batch Files](ffmpeg_batch_files.md). Run them in a terminal or from the right-click menu in Ubuntu Files.
+[Linux](../os/linux.md) · [FFmpeg](ffmpeg.md) · [FFmpeg Batch Files](ffmpeg_batch_files.md) for Windows
+
+Run these Bash scripts in a terminal or from the right-click menu in Ubuntu Files.
 
 ## Set up on Ubuntu 24.04 LTS
 
