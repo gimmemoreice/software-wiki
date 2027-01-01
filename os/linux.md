@@ -1,5 +1,7 @@
 # Linux
 
+For Bash scripts that create project folders, see [Project Folder Templates](project_templates/project_folder_templates.md#linux).
+
 ## Disable Wacom touch permanently (X11)
 
 This is primarily for older Wacom pen-and-touch tablets that lack a dedicated physical button or switch to disable touch input. The Xorg configuration turns off finger touch while leaving pen input, pressure sensitivity and tablet buttons available. Unlike a login script, it is applied when the driver initializes the tablet, including after USB reconnections.

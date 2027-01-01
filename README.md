@@ -21,7 +21,7 @@ This library is continuously being updated.
 
 | Tool | What's inside |
 | --- | --- |
-| [Linux](os/linux.md) | [Disable Wacom touch permanently on X11](os/linux.md#disable-wacom-touch-permanently-x11) |
+| [Linux](os/linux.md) | [Disable Wacom touch permanently on X11](os/linux.md#disable-wacom-touch-permanently-x11) and [Project Folder Templates](os/project_templates/project_folder_templates.md#linux) |
 | [macOS](os/macos.md) | [Networking and SSH](os/macos.md#networking-and-ssh), [files and folders](os/macos.md#files-and-folders), disks, Finder preferences and system utilities |
 | [Windows](os/windows.md) | Command Prompt and PowerShell snippets, startup shortcuts and [Project Folder Templates](os/project_templates/project_folder_templates.md) |
 | [Regular Expressions](os/regex.md) | Matching text between parentheses or after a colon |
