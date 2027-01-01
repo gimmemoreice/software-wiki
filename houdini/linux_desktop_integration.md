@@ -1,5 +1,7 @@
 # Linux Desktop Integration
 
+> Tested on Ubuntu 24.04.5 LTS (GNOME, X11) with Houdini 22.0.508.
+
 ## Fix the missing Houdini dock icon (X11)
 
 If Houdini displays a generic gear icon in Ubuntu's dock, the running window may not be correctly associated with its desktop shortcut.
