@@ -1,5 +1,7 @@
 # Linux Desktop Integration
 
+[Dock icon (X11)](#fix-the-missing-houdini-dock-icon-x11) · [Console window](#launch-houdini-with-a-console-window) · [Scene file associations and icons](#scene-file-associations-and-icons) · [Missing file icon](#if-the-file-icon-is-missing)
+
 > Tested on Ubuntu 24.04.5 LTS (GNOME, X11) with Houdini 22.0.508.
 
 ## Fix the missing Houdini dock icon (X11)
