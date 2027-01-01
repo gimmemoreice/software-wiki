@@ -74,5 +74,5 @@
 ## Projects
 
 - [Grid System](projects/__grid-system.aep) lets you adjust rows, columns, gutters and margins. Choose an output folder before rendering.
-- [Project Metadata](projects/__projectName-metadata-v001.aep) displays frame rate and timecode. The referenced `4K Format Guides.png` is missing from this download. Relink it in the Project panel if you have a copy.
+- [Project Metadata](projects/__projectName-metadata-v001.aep) displays frame rate and timecode. Keep [4K Format Guides.png](projects/assets/4K%20Format%20Guides.png) in the `assets` folder beside the project file.
 - [Screen Texture](projects/_screen-texture.aep) uses the `ctrl` layer to adjust the texture width and border.
