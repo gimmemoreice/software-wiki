@@ -77,26 +77,13 @@ These changes are specific to the installed build and may need to be reapplied a
 
 ## Scene file associations and icons
 
-Double-click a `.hip`, `.hiplc` or `.hipnc` file in Ubuntu Files to open it in Houdini. The [setup script](associate-houdini.sh) registers all three extensions for your user account and looks for the Houdini icon in the desktop shortcut and installation folder. It leaves your scenes and existing application shortcut unchanged.
+[Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/linux/associate-houdini.sh) to open `.hip`, `.hiplc` and `.hipnc` scenes in Houdini by double-clicking them. The [script](associate-houdini.sh) also looks for the Houdini icon on your system.
 
-1. [Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/linux/associate-houdini.sh) and save it in **Downloads**.
-2. Open Terminal and run the script without `sudo`.
+1. In Ubuntu Files, right-click the downloaded script, open **Properties** and enable **Executable as Program**. You only need to do this once per download.
+2. Right-click the script and select **Run as a Program**. If prompted, choose your Houdini build or its installation folder, for example `/opt/hfs22.0.508`.
 
-   ```bash
-   bash "$HOME/Downloads/associate-houdini.sh"
-   ```
-
-3. If you have several Houdini builds, enter the number of the one you want. If the script cannot find Houdini, paste the installation folder, for example `/opt/hfs22.0.508`.
-4. Reopen Files and double-click a scene. Check that Houdini loads the selected file and that Files shows the Houdini icon.
-
-Run the script again to switch builds or if you remove the selected build after an upgrade.
+When setup finishes, reopen Files and double-click a scene to check it opens in Houdini. Run the script again to switch builds.
 
 ### If the file icon is missing
 
-If the script printed `Using Houdini icon from` but Files still shows a generic icon, finish any file transfers, quit Files with `nautilus -q` and reopen it.
-
-If the script could not find the icon, the file associations still work. Run it again with the Houdini installation folder and a PNG or SVG icon as arguments. Replace both paths with your own.
-
-```bash
-bash "$HOME/Downloads/associate-houdini.sh" /opt/hfs22.0.508 "$HOME/Pictures/houdini.png"
-```
+If the script can’t find the Houdini icon, choose a PNG or SVG when prompted. You can also click **Cancel** to skip the icon and still set up double-clicking. If Files keeps showing the old icon, sign out and back in to refresh it.

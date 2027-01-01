@@ -1,13 +1,37 @@
 #!/usr/bin/env bash
-# Ubuntu / GNOME. Run as your regular user with bash.
+# Ubuntu / GNOME. Use Run as a Program in Files or run with Bash.
 # Optional arguments: Houdini installation directory, then a PNG or SVG icon path.
 set -euo pipefail
-if [[ $EUID == 0 ]]; then
-    echo "Run this from your own desktop account without sudo." >&2
+gui=false
+title="Houdini scene setup"
+if [[ ! -t 0 && -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then
+    if command -v zenity >/dev/null; then
+        gui=true
+    elif command -v gnome-terminal >/dev/null; then
+        # Keep prompts and output visible on desktops without Zenity.
+        exec gnome-terminal --title="$title" -- bash -c '
+            bash "$@"
+            read -r -p "Press Enter to close." _
+        ' bash "$(realpath "$0")" "$@"
+    fi
+fi
+failure="Setup could not finish. Check that your account can write to its application and icon folders."
+report_failure() {
+    if (( $? != 0 )) && "$gui"; then
+        zenity --error --title="$title" --no-markup --text="$failure" || true
+    fi
+}
+trap report_failure EXIT
+fail() {
+    failure=$1
+    echo "$failure" >&2
     exit 1
+}
+if [[ $EUID == 0 ]]; then
+    fail "Run this from your own desktop account without sudo."
 fi
 for tool in update-mime-database gio; do
-    command -v "$tool" >/dev/null || { echo "Missing command: $tool" >&2; exit 1; }
+    command -v "$tool" >/dev/null || fail "Missing command: $tool"
 done
 is_houdini() {
     [[ -n "$1" && -x "$1/bin/houdini" && ( -r "$1/houdini_setup" || -r "$1/houdini_setup.bash" ) ]]
@@ -24,20 +48,27 @@ if [[ -z "$root" ]]; then
     if (( ${#builds[@]} )); then
         mapfile -t builds < <(printf '%s\n' "${builds[@]}" | sort -Vru)
         root=${builds[0]}
-        if (( ${#builds[@]} > 1 )); then
+        if (( ${#builds[@]} > 1 )) && "$gui"; then
+            root=$(zenity --list --title="$title" --width=520 --height=300 \
+                --text="Choose the Houdini build to open scenes with." \
+                --column="Installation folder" "${builds[@]}") || exit 0
+            [[ -n "$root" ]] || exit 0
+        elif (( ${#builds[@]} > 1 )); then
             echo "Choose the Houdini build to use for double-clicks."
             select folder in "${builds[@]}"; do
                 if [[ -n "$folder" ]]; then root=$folder; break; fi
             done || exit 1
         fi
+    elif "$gui"; then
+        root=$(zenity --file-selection --directory --filename=/opt/ \
+            --title="Choose your Houdini installation folder") || exit 0
     else
         echo 'Houdini was not detected. In Houdini, open Windows > Hscript Textport and type echo $HFS.'
         read -r -p 'Paste the installation folder here (without quotes): ' root
     fi
 fi
 if ! is_houdini "$root"; then
-    echo "No Houdini installation found at $root. No settings changed." >&2
-    exit 1
+    fail "No Houdini installation found at $root. Choose the folder containing bin/houdini. No settings changed."
 fi
 root=$(realpath "$root")
 echo "Using $root"
@@ -52,7 +83,8 @@ mkdir -p "$apps" "$data/mime/packages" "$(dirname "$opener")"
 # GNOME looks up this name for application/x-sidefx-houdini-scene.
 icon_name=application-x-sidefx-houdini-scene
 theme="$data/icons/hicolor"
-if /usr/bin/python3 - "$root" "$theme" "$icon_name" "${2:-}" <<'PY'
+install_icon() {
+    /usr/bin/python3 - "$root" "$theme" "$icon_name" "$1" <<'PY'
 import os, re, sys, zipfile
 from pathlib import Path
 
@@ -159,12 +191,22 @@ for source in candidates():
 else:
     sys.exit(1)
 PY
-then
+}
+choose_icon() {
+    local file
+    "$gui" || return 1
+    file=$(zenity --file-selection --title="Choose a Houdini icon or cancel to skip" \
+        --file-filter="Icons | *.png *.svg *.PNG *.SVG") || return 1
+    [[ -n "$file" ]] && install_icon "$file"
+}
+icon_note=""
+if install_icon "${2:-}" || choose_icon; then
     touch "$theme"
     if command -v gtk-update-icon-cache >/dev/null; then
         gtk-update-icon-cache -qft "$theme" || echo "Sign out and back in if the icon does not refresh."
     fi
 else
+    icon_note=" No new icon was installed."
     echo "Could not install a new icon. File associations will still be set." >&2
     printf 'To specify a PNG or SVG manually, run bash %q %q "/path/to/icon.png"\n' "$0" "$root" >&2
 fi
@@ -219,5 +261,8 @@ if command -v update-desktop-database >/dev/null; then
     update-desktop-database "$apps"
 fi
 gio mime "$mime" "$desktop"
+if "$gui"; then
+    zenity --info --title="$title" --no-markup --text="Houdini will open .hip, .hiplc and .hipnc scenes using $root.$icon_note Reopen Files and double-click a scene to try it." || true
+fi
 echo "Done. Reopen Files and double-click a .hip, .hiplc or .hipnc scene."
 echo "Run this setup again to switch to another Houdini build."
