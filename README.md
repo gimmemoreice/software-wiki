@@ -11,7 +11,7 @@ This library is continuously being updated.
 | [After Effects](after_effects/index.md) | Expressions, animation controls, tracking, text, color, background rendering and troubleshooting |
 | [Blender](blender/blender.md) | Render paths and batch rendering on Windows |
 | [Cinema 4D](c4d/index.md) | Numeric fields, MoGraph formulas, generative splines and Python tags |
-| [DaVinci Resolve (Fusion)](davinci_resolve/davinci_resolve.md) | Cinema 4D motion vectors and posterized time |
+| [DaVinci Resolve (Fusion)](davinci_resolve/davinci_resolve.md) | Cinema 4D motion vectors, posterized time and a [MediaIn to Loader script](davinci_resolve/davinci_resolve.md#convert-mediain-nodes-to-loaders) |
 | [FFmpeg](ffmpeg/ffmpeg.md) | Command-line snippets for video conversion, image sequences, resizing, cropping and GIFs, plus [FFmpeg Batch Files](ffmpeg/ffmpeg_batch_files.md) |
 | [Git Cheat Sheet](git/git.md) | Setup, daily workflows, [sparse checkout](git/git.md#sparse-checkout), branches, history and [troubleshooting rejected pushes](git/git.md#troubleshoot-a-rejected-push) |
 | [Houdini](houdini/index.md) | HScript expressions, VEX wrangles, Python, rendering and TOPs |

@@ -15,3 +15,9 @@ Use on a frame-based source time control to hold each sampled frame for 12 frame
 ```text
 floor(time/12)*12
 ```
+
+## Convert MediaIn nodes to Loaders
+
+[convert_mediain_to_loader.lua](convert_mediain_to_loader.lua) replaces selected MediaIn nodes that have a file path with Loaders named after the source files. For image sequences such as `shot_[0001-0116].exr`, it opens the first frame, `shot_0001.exr`.
+
+Save a copy of the composition first. On the Fusion page, select only the MediaIn nodes you want to replace and run the script from the Lua console. Leave MediaOut unselected. The script deletes the original nodes, so check the downstream connections and frame timing afterward.
