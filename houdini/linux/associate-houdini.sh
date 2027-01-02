@@ -279,7 +279,7 @@ scene=${1:-}
 # Start the terminal before sourcing Houdini's environment. Keep the scene
 # as a separate argument and mark the second invocation to avoid recursion.
 console=${2:-}
-if [[ -n "$scene" && "$console" != --console ]] && command -v gnome-terminal >/dev/null; then
+if [[ "$console" != --console ]] && command -v gnome-terminal >/dev/null; then
     if gnome-terminal --window --title="Houdini Console" -- "$0" "$scene" --console; then
         exit 0
     fi
@@ -294,6 +294,9 @@ else
 fi
 if [[ -z "$scene" ]]; then
     cd "$HOME" || exit 1
+    if [[ "$console" == --console ]]; then
+        exec "$build/bin/houdini" -foreground
+    fi
     exec "$build/bin/houdini"
 fi
 cd "$(dirname -- "$scene")" || exit 1
@@ -334,7 +337,22 @@ MimeType=$mime;
 DESKTOP
 
 # Give GNOME one visible launcher for the selected build's X11 window class.
-# The launcher may have a custom console command. Preserve it and all actions.
+# Keep the desktop file's arguments as separate argv entries, including %F.
+cat > "$data/local-houdini-scene/dock" <<'DOCK'
+#!/usr/bin/env bash
+if command -v gnome-terminal >/dev/null; then
+    foreground=(-foreground)
+    for arg in "$@"; do
+        [[ "$arg" == -foreground ]] && foreground=()
+    done
+    if gnome-terminal --window --title="Houdini Console" -- "$1" "${foreground[@]}" "${@:2}"; then
+        exit 0
+    fi
+fi
+exec "$@"
+DOCK
+chmod 755 "$data/local-houdini-scene/dock"
+
 configure_dock() {
     /usr/bin/python3 - "$root" "$data" "$desktop" "$fallback" <<'PY'
 import json, os, re, sys, tempfile
@@ -426,6 +444,16 @@ if previous and previous["id"] != target.name:
 if match:
     _, _, text, section = match
     part = set_field(section[1], "StartupWMClass", wmclass)
+    command = re.search(r"(?m)^Exec=(.*)$", part)[1]
+    dock = f'"{state.parent / "dock"}" '
+    # Migrate the previous guide's explicit terminal shortcut without nesting it.
+    direct = re.sub(r'^(?:/usr/bin/)?gnome-terminal\s+.*?--\s+', '', command)
+    binary = re.escape(str(root)) + r'/bin/houdini(?:fx)?'
+    if re.match(rf'^(?:"{binary}"|{binary})(?:\s|$)', direct):
+        part = set_field(part, "Exec", dock + direct)
+        part = set_field(part, "Terminal", "false")
+    elif not command.startswith(dock):
+        print("Kept custom launcher command. Automatic dock console requires a direct Houdini command.")
     existing = re.search(r"(?m)^Icon=(.*)$", part)
     value = existing[1].strip() if existing else ""
     if icon != "application-x-generic" and (not value or value == "application-x-generic"

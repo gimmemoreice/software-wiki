@@ -12,7 +12,7 @@ If Ubuntu search shows the Houdini icon but the dock shows a generic gear, GNOME
 2. In Files, right-click the script, enable **Properties → Executable as Program**, then right-click it again and choose **Run as a Program**.
 3. Open Houdini from Ubuntu’s application menu and check the dock. If a pinned shortcut still points to an older build, unpin it and pin the new one.
 
-The script sets `StartupWMClass=Houdini FX` on a user-level copy of the selected build’s launcher. It keeps the launch command and terminal settings intact. If it can’t find a matching launcher, it adds a **Houdini FX** menu entry using the scene opener. The script also [sets the default application for Houdini scenes](#scene-file-associations-and-icons).
+The script sets `StartupWMClass=Houdini FX` on a user-level copy of the selected build’s launcher. It enables the [console window](#launch-houdini-with-a-console-window) for the standard launcher and keeps its Houdini arguments and desktop actions. If it can’t find a matching launcher, it adds a **Houdini FX** menu entry using the scene opener. The script also [sets the default application for Houdini scenes](#scene-file-associations-and-icons).
 
 When you switch builds, the script undoes its changes to the previous launcher unless you’ve edited it since setup. Backups of customised launchers are stored in `~/.local/share/local-houdini-scene/` as `launcher-*.bak`.
 
@@ -69,31 +69,11 @@ Save and restart Houdini. This associates the running window with its desktop sh
 
 ## Launch Houdini with a console window
 
-**Double-clicking a scene** opens a Houdini Console window automatically with the updated [scene file associations](#scene-file-associations-and-icons). If GNOME Terminal is missing or fails to open, the scene opens directly in Houdini without a console.
+Run the latest [association setup](#scene-file-associations-and-icons) once, even if you installed an earlier version. Close Houdini and launch it from the Ubuntu dock or application menu. A **Houdini Console** window opens alongside Houdini and shows Python output, warnings and errors. Double-clicking a scene in Files also opens a console.
 
-**Launching from the dock or application menu** uses a separate shortcut. To see Python startup messages, warnings and errors there too, edit the shortcut as shown below.
+If GNOME Terminal is missing or fails to start, the launcher opens Houdini directly. Keep the console open while you work. Closing it can terminate Houdini.
 
-```ini
-Exec="/opt/hfs22.0.508/bin/houdini" -foreground
-Terminal=true
-StartupWMClass=Houdini FX
-```
-
-Replace the installation path with the one matching your Houdini build.
-
-If the terminal does not appear, explicitly launch GNOME Terminal:
-
-```ini
-Exec=gnome-terminal --title "Houdini Console" -- /opt/hfs22.0.508/bin/houdini -foreground
-Terminal=false
-StartupWMClass=Houdini FX
-```
-
-Launch Houdini from the Ubuntu application menu or dock rather than SideFX Launcher.
-
-Minimize the console instead of closing it, as closing it may terminate Houdini.
-
-These changes are specific to the installed build and may need to be reapplied after installing a new version.
+Setup handles direct Houdini launch commands and the GNOME Terminal shortcut from earlier versions of this guide. It leaves custom wrapper commands alone. If the dock still opens an older build, unpin it and pin the updated application menu entry.
 
 ## Scene file associations and icons
 
@@ -114,7 +94,7 @@ bash ~/Downloads/associate-houdini.sh
 
 Setup checks `~/Applications`, `/opt`, `/usr/local`, `~/opt`, `~/.local/opt`, your home folder and the installation named by `$HFS` if set. It also checks common SideFX and Houdini subfolders. Each build needs an executable `bin/houdini` and a readable `houdini_setup.bash` or `houdini_setup`.
 
-Setup compares version numbers in folder names, so `hfs22.0.100` ranks above `hfs22.0.99`. Unversioned folders come last. All three scene types keep opening in the selected build until you run setup again. Setup also applies the dock fix to the selected build. Manual console settings apply to the dock or application shortcut only.
+Setup compares version numbers in folder names, so `hfs22.0.100` ranks above `hfs22.0.99`. Unversioned folders come last. All three scene types keep opening in the selected build until you run setup again. Setup also applies the dock fix to the selected build.
 
 **List detected builds** in priority order without changing any settings.
 
