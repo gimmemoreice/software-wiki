@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Install per-user Nuke launchers, script associations and a Files icon."""
 from pathlib import Path
+from typing import NamedTuple
 import argparse
 import os
 import re
@@ -17,17 +18,29 @@ MENU = DATA / "applications"
 MIME = DATA / "mime"
 THEME = DATA / "icons/hicolor"
 ICON_NAME = "foundry-nuke-script"
-MODES = [
-    ("Nuke", "", ("nuke",)),
-    ("NukeX", "--nukex", ("nukex",)),
-    ("Nuke Studio", "--studio", ("nukestudio", "nukes", "studio", "ns")),
-]
-# Extension, MIME type, launcher, edition flag. Only the first appears in search.
-SCRIPTS = [
-    ("nk", "application/x-nuke", "Nuke", ""),
-    ("nknc", "application/x-nuke-noncommercial", "Nuke NC", "--nc"),
-    ("nkind", "application/x-nuke-indie", "Nuke Indie", "--indie"),
-]
+
+
+class Edition(NamedTuple):
+    name: str
+    flag: str
+    aliases: tuple = ()  # Only menu entries have product icons.
+    extension: str = ""
+    mime: str = ""
+
+    def instance(self, version):
+        # Hidden file handlers share the standard Nuke window identity.
+        return (self.name.replace(" ", "") if self.aliases else "Nuke") + version
+
+
+EDITIONS = (
+    Edition("Nuke", "", ("nuke",), "nk", "application/x-nuke"),
+    Edition("NukeX", "--nukex", ("nukex",)),
+    Edition("Nuke Studio", "--studio", ("nukestudio", "nukes", "studio", "ns")),
+    Edition("Nuke NC", "--nc", (), "nknc", "application/x-nuke-noncommercial"),
+    Edition("Nuke Indie", "--indie", (), "nkind", "application/x-nuke-indie"),
+)
+VISIBLE = [e for e in EDITIONS if e.aliases]
+HANDLERS = [e for e in EDITIONS if e.mime]
 
 
 def check_build(root):
@@ -62,8 +75,9 @@ def locate(folder):
     return sorted(candidates, key=lambda item: item[0], reverse=True)
 
 
-def desktop_filename(name):
+def desktop_filename(edition):
     """Keep the previous installer's desktop ID so existing GNOME pins survive."""
+    name = edition.name
     stem = name.replace(" ", "")
     current = stem + "-current.desktop"
     target = MENU / current
@@ -83,7 +97,7 @@ def desktop_filename(name):
             lines = path.read_text(encoding="utf-8").splitlines()
         except (OSError, UnicodeError):
             continue
-        instance = ("Nuke" if name in ("Nuke NC", "Nuke Indie") else stem) + suffix
+        instance = edition.instance(suffix)
         prefix = f'Exec=/usr/bin/env QT_QPA_PLATFORM=xcb RESOURCE_NAME={instance} "'
         if ("X-NukeShortcuts-Managed=true" in lines or
                 (f"Name={name} {suffix}" in lines and any(line.startswith(prefix) for line in lines))):
@@ -129,20 +143,35 @@ def associate_scripts(has_icon, filenames):
             if has_icon else '    <generic-icon name="application-x-generic"/>')
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">']
-    for ext, mime, name, _ in SCRIPTS:
-        xml.extend([f'  <mime-type type="{mime}">', f'    <comment>{name} Script</comment>',
-                    icon, f'    <glob pattern="*.{ext}" weight="90"/>', '  </mime-type>'])
+    for edition in HANDLERS:
+        xml.extend([f'  <mime-type type="{edition.mime}">', f'    <comment>{edition.name} Script</comment>',
+                    icon, f'    <glob pattern="*.{edition.extension}" weight="90"/>', '  </mime-type>'])
     xml.append("</mime-info>")
     write_data(MIME / "packages/local-nuke-scripts.xml", ("\n".join(xml) + "\n").encode())
     subprocess.run(["update-mime-database", MIME], check=True)
     if shutil.which("update-desktop-database"):
         subprocess.run(["update-desktop-database", MENU], check=True)
-    for _, mime, name, _ in SCRIPTS:
-        subprocess.run(["gio", "mime", mime, filenames[name]], check=True)
+    for edition in HANDLERS:
+        subprocess.run(["gio", "mime", edition.mime, filenames[edition.name]], check=True)
+
+
+ICON_SUFFIX = re.compile(r"(?:app(?:lication)?)?(?:icon)?(\d{1,4})?(?:x\d+)?(?:@2x)?")
+
+
+def icon_score(path, stem, aliases, preferred_dir):
+    """Prefer earlier product aliases, then compare format, location and size."""
+    ext = path.suffix.lower()
+    for rank, alias in enumerate(aliases):
+        if stem.startswith(alias):
+            match = ICON_SUFFIX.fullmatch(stem, len(alias))
+            if match:
+                return (-rank, ext != ".ico", "app" in stem, path.parent == preferred_dir,
+                        ext == ".svg", int(match[1] or 0), ext == ".png")
 
 
 def find_icons(root):
-    found = {name: [] for name, _, _ in MODES}
+    best = {}
+    preferred_dir = root / "plugins/icons"
     possible = []
     for folder, _, files in os.walk(root):
         for filename in files:
@@ -157,18 +186,11 @@ def find_icons(root):
             if "studio" in stem or "app" in stem or stem.startswith("nukex"):
                 possible.append(str(path.relative_to(root)))
             stem = re.sub(r"^(?:the)?foundry", "", stem)
-            for name, _, aliases in MODES:
-                for rank, alias in enumerate(aliases):
-                    if not stem.startswith(alias):
-                        continue
-                    m = re.fullmatch(r"(?:app(?:lication)?)?(?:icon)?(\d{1,4})?(?:x\d+)?(?:@2x)?", stem[len(alias):])
-                    if not m:
-                        continue
-                    size = int(m.group(1) or 0)
-                    score = (-rank, path.suffix.lower() != ".ico", "app" in stem, path.parent == root / "plugins/icons",
-                              path.suffix.lower() == ".svg", size, path.suffix.lower() == ".png")
-                    found[name].append((score, path))
-    return {name: max(items)[1] for name, items in found.items() if items}, sorted(possible)
+            for edition in VISIBLE:
+                score = icon_score(path, stem, edition.aliases, preferred_dir)
+                if score and (score, path) > best.get(edition.name, ()):
+                    best[edition.name] = (score, path)
+    return {name: path for name, (_, path) in best.items()}, sorted(possible)
 
 
 def report(message, error=False):
@@ -177,6 +199,73 @@ def report(message, error=False):
             and shutil.which("zenity")):
         subprocess.run(["zenity", "--error" if error else "--info", "--no-markup",
                         "--title=Nuke shortcuts", "--width=480", "--text=" + message])
+
+
+def launcher_text(edition, version, binary, icons):
+    name = edition.name
+    instance = edition.instance(version)
+    icon = icons.get(name) or icons.get("Nuke") or "applications-graphics"
+    command = f'/usr/bin/env QT_QPA_PLATFORM=xcb RESOURCE_NAME={instance} "{binary}"'
+    if edition.flag:
+        command += " " + edition.flag
+    entry = f"""[Desktop Entry]
+Type=Application
+Name={name} {version}
+X-NukeShortcuts-Managed=true
+Exec={command} %f
+Icon={icon}
+Terminal=false
+Categories=Graphics;2DGraphics;
+StartupNotify=true
+"""
+    entry += f"StartupWMClass={instance}\n" if edition.aliases else "NoDisplay=true\n"
+    if edition.mime:
+        entry += f"MimeType={edition.mime};\n"
+    return entry
+
+
+def stage_launcher(tmp, target, entry, validator):
+    """Validate before replacing anything, skipping unchanged files."""
+    if target.is_symlink() or (target.exists() and not target.is_file()):
+        raise ValueError(f"Cannot safely replace {target}. No launchers changed.")
+    new = Path(tmp) / target.name
+    new.write_text(entry, encoding="utf-8")
+    new.chmod(0o644)
+    if validator:
+        subprocess.run([validator, str(new)], check=True)
+    if target.exists() and target.read_bytes() == new.read_bytes():
+        return None
+    return new
+
+
+def backup_launchers(staged, version):
+    existing = [target for _, target in staged if target.exists()]
+    if not existing:
+        return None
+    parent = DATA / "nuke-shortcut-backups"
+    parent.mkdir(parents=True, exist_ok=True)
+    backup = Path(tempfile.mkdtemp(dir=parent, prefix=version + "-"))
+    for target in existing:
+        shutil.copy2(target, backup / target.name)
+    return backup
+
+
+def install_launchers(version, binary, icons):
+    MENU.mkdir(parents=True, exist_ok=True)
+    filenames = {e.name: desktop_filename(e) for e in EDITIONS}
+    validator = shutil.which("desktop-file-validate")
+    with tempfile.TemporaryDirectory(dir=MENU, prefix=".nuke-") as tmp:
+        staged = []
+        for edition in EDITIONS:
+            target = MENU / filenames[edition.name]
+            entry = launcher_text(edition, version, binary, icons)
+            new = stage_launcher(tmp, target, entry, validator)
+            if new:
+                staged.append((new, target))
+        backup = backup_launchers(staged, version)
+        for new, target in staged:
+            new.replace(target)
+    return filenames, backup
 
 
 def install(args):
@@ -198,58 +287,7 @@ def install(args):
         if not shutil.which(tool):
             raise ValueError(f"Missing command {tool}. No changes made.")
     icons, possible = find_icons(root)
-    MENU.mkdir(parents=True, exist_ok=True)
-    backup = None
-    validator = shutil.which("desktop-file-validate")
-    with tempfile.TemporaryDirectory(dir=MENU, prefix=".nuke-") as tmp:
-        staged = []
-        launchers = [(name, flag) for name, flag, _ in MODES]
-        launchers.extend((name, flag) for _, _, name, flag in SCRIPTS[1:])
-        mime_types = {name: mime for _, mime, name, _ in SCRIPTS}
-        filenames = {name: desktop_filename(name) for name, _ in launchers}
-        for name, flag in launchers:
-            ident = name.replace(" ", "") + version
-            hidden = name in mime_types and name != "Nuke"
-            instance = "Nuke" + version if hidden else ident
-            icon = icons.get(name) or icons.get("Nuke") or "applications-graphics"
-            # Qt's X11 backend uses RESOURCE_NAME for the WM_CLASS instance.
-            # GNOME can match that instance to the launcher's StartupWMClass.
-            command = f'/usr/bin/env QT_QPA_PLATFORM=xcb RESOURCE_NAME={instance} "{binary}"'
-            if flag:
-                command += " " + flag
-            entry = f"""[Desktop Entry]
-Type=Application
-Name={name} {version}
-X-NukeShortcuts-Managed=true
-Exec={command} %f
-Icon={icon}
-Terminal=false
-Categories=Graphics;2DGraphics;
-StartupNotify=true
-"""
-            entry += "NoDisplay=true\n" if hidden else f"StartupWMClass={ident}\n"
-            if name in mime_types:
-                entry += f"MimeType={mime_types[name]};\n"
-            target = MENU / filenames[name]
-            if target.is_symlink() or (target.exists() and not target.is_file()):
-                raise ValueError(f"Cannot safely replace {target}. No launchers changed.")
-            new = Path(tmp) / target.name
-            new.write_text(entry, encoding="utf-8")
-            new.chmod(0o644)
-            if validator:
-                subprocess.run([validator, str(new)], check=True)
-            if target.exists():
-                if target.read_bytes() == new.read_bytes():
-                    continue
-                if backup is None:
-                    parent = DATA / "nuke-shortcut-backups"
-                    parent.mkdir(parents=True, exist_ok=True)
-                    backup = Path(tempfile.mkdtemp(dir=parent, prefix=version + "-"))
-                shutil.copy2(target, backup / target.name)
-            staged.append((new, target))
-        for new, target in staged:
-            new.replace(target)
-
+    filenames, backup = install_launchers(version, binary, icons)
     has_icon = install_file_icon(args.icon.expanduser() if args.icon else icons.get("Nuke"))
     associate_scripts(has_icon, filenames)
     summary = [f"Selected Nuke {version} in {root}", f"Launchers ready in {MENU}",
@@ -258,12 +296,13 @@ StartupNotify=true
         summary.append("No Nuke file icon found. Run again with --icon /path/to/icon.png.")
     if backup:
         summary.append(f"Previous launchers saved in {backup}")
-    for name, _, _ in MODES:
+    for edition in VISIBLE:
+        name = edition.name
         if name in icons:
             summary.append(f"{name}  →  {icons[name].relative_to(root)}")
         else:
             summary.append(f"{name}  →  Using a fallback icon. No matching product icon found.")
-    if len(icons) < len(MODES):
+    if len(icons) < len(VISIBLE):
         print("Other possible icon files:")
         print("\n".join(possible[:30]) or "(none)")
     summary.append("Reopen Files and double-click a Nuke script to test it.")
