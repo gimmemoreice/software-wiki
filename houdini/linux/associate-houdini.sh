@@ -276,6 +276,15 @@ fi
     printf '#!/usr/bin/env bash\nbuild=%q\n' "$root"
     cat <<'OPENER'
 scene=${1:-}
+# Start the terminal before sourcing Houdini's environment. Keep the scene
+# as a separate argument and mark the second invocation to avoid recursion.
+console=${2:-}
+if [[ -n "$scene" && "$console" != --console ]] && command -v gnome-terminal >/dev/null; then
+    if gnome-terminal --window --title="Houdini Console" -- "$0" "$scene" --console; then
+        exit 0
+    fi
+    echo "Could not open GNOME Terminal. Launching Houdini directly." >&2
+fi
 set --
 cd "$build" || { command -v zenity >/dev/null && zenity --error --text="Houdini installation moved. Run the association setup again."; exit 1; }
 if [[ -f ./houdini_setup.bash && -r ./houdini_setup.bash ]]; then
@@ -288,6 +297,9 @@ if [[ -z "$scene" ]]; then
     exec "$build/bin/houdini"
 fi
 cd "$(dirname -- "$scene")" || exit 1
+if [[ "$console" == --console ]]; then
+    exec "$build/bin/houdini" -foreground "$scene"
+fi
 exec "$build/bin/houdini" "$scene"
 OPENER
 } > "$opener"

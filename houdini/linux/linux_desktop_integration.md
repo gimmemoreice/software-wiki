@@ -69,7 +69,9 @@ Save and restart Houdini. This associates the running window with its desktop sh
 
 ## Launch Houdini with a console window
 
-On Linux, Houdini runs in the background by default. To display Python startup messages, warnings and errors in a terminal, modify the same desktop shortcut:
+**Double-clicking a scene** opens a Houdini Console window automatically with the updated [scene file associations](#scene-file-associations-and-icons). If GNOME Terminal is missing or fails to open, the scene opens directly in Houdini without a console.
+
+**Launching from the dock or application menu** uses a separate shortcut. To see Python startup messages, warnings and errors there too, edit the shortcut as shown below.
 
 ```ini
 Exec="/opt/hfs22.0.508/bin/houdini" -foreground
@@ -95,12 +97,12 @@ These changes are specific to the installed build and may need to be reapplied a
 
 ## Scene file associations and icons
 
-[Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/linux/associate-houdini.sh) to open `.hip`, `.hiplc` and `.hipnc` scenes in Houdini by double-clicking them. The [script](associate-houdini.sh) selects the newest detected Houdini build, looks for its icon and applies the [dock fix](#fix-the-missing-houdini-dock-icon-x11). If you used an older copy of the script, download the updated one once.
+[Download associate-houdini.sh](https://github.com/gimmemoreice/software-wiki/raw/refs/heads/main/houdini/linux/associate-houdini.sh) to open `.hip`, `.hiplc` and `.hipnc` scenes in Houdini by double-clicking them. The [script](associate-houdini.sh) selects the newest detected Houdini build, looks for its icon and applies the [dock fix](#fix-the-missing-houdini-dock-icon-x11). If you used an older copy of the script, download the updated script and run it again to replace the installed scene opener.
 
 1. In Ubuntu Files, right-click the downloaded script, open **Properties** and enable **Executable as Program**. You only need to do this once per download.
 2. Right-click the script and select **Run as a Program**. Setup shows the installation folder it selected. If it can’t find a build, choose the folder containing `bin/houdini`, for example `/opt/hfs22.0.508`.
 
-When setup finishes, reopen Files and double-click a scene to check it opens in Houdini.
+When setup finishes, reopen Files and double-click a scene to check that Houdini loads the scene and GNOME Terminal displays the console. Keep the console open while you work.
 
 ### Updating Houdini
 
@@ -112,7 +114,7 @@ bash ~/Downloads/associate-houdini.sh
 
 Setup checks `~/Applications`, `/opt`, `/usr/local`, `~/opt`, `~/.local/opt`, your home folder and the installation named by `$HFS` if set. It also checks common SideFX and Houdini subfolders. Each build needs an executable `bin/houdini` and a readable `houdini_setup.bash` or `houdini_setup`.
 
-Setup compares version numbers in folder names, so `hfs22.0.100` ranks above `hfs22.0.99`. Unversioned folders come last. All three scene types keep opening in the selected build until you run setup again. Setup also applies the dock fix to the selected build. Optional console settings are specific to each launcher.
+Setup compares version numbers in folder names, so `hfs22.0.100` ranks above `hfs22.0.99`. Unversioned folders come last. All three scene types keep opening in the selected build until you run setup again. Setup also applies the dock fix to the selected build. Manual console settings apply to the dock or application shortcut only.
 
 **List detected builds** in priority order without changing any settings.
 
